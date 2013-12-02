@@ -1,0 +1,264 @@
+<?php
+/**
+ * Curse Inc.
+ * RSS Pie
+ * RSS Pie Hooks
+ *
+ * @author		Alex Smith
+ * @copyright	(c) 2013 Curse Inc.
+ * @license		All Rights Reserved
+ * @package		RSS Pie
+ * @link		http://www.curse.com/
+ *
+ **/
+
+class RSSPieHooks {
+	/**
+	 * Hooks Initialized
+	 *
+	 * @var		boolean
+	 */
+	private static $initialized = false;
+
+	/**
+	 * Cache Folder for RSS Feeds
+	 *
+	 * @var		string
+	 */
+	static private $cacheFolder = '';
+
+	/**
+	 * SimplePie Object
+	 *
+	 * @var		object
+	 */
+	static private $rss;
+
+	/**
+	 * Mediawiki Parser Object
+	 *
+	 * @var		object
+	 */
+	static private $parser;
+
+	/**
+	 * Initiates some needed classes.
+	 *
+	 * @access	public
+	 * @return	void
+	 */
+	static public function init() {
+		global $wgCacheDirectory;
+
+		if (!self::$initialized) {
+			define('RP_EXT_DIR', __DIR__);
+
+			require_once(RP_EXT_DIR.'/classes/SimplePie.php');
+
+			self::$cacheFolder = $wgCacheDirectory.'/feedCache';
+			if (!is_dir(self::$cacheFolder)) {
+				mkdir(self::$cacheFolder, 0775, true);
+			}
+
+			self::$initialized = true;
+		}
+	}
+
+	/**
+	 * Sets up this extensions parser functions.
+	 *
+	 * @access	public
+	 * @param	object	Parser object passed as a reference.
+	 * @return	boolean	true
+	 */
+	static public function onParserFirstCallInit(Parser &$parser) {
+		global $wgOut;
+		self::init();
+
+		$wgOut->addModules('ext.rsspie');
+
+		$parser->setHook('rss', 'RSSPieHooks::displayRSSFeed');
+
+		return true;
+	}
+
+	/**
+	 * Renders and display a RSS feed for a <rss></rss> tag.
+	 *
+	 * @access	public
+	 * @param	string	RSS Feed URL
+	 * @param	array	Array of arguments passed to tag.
+	 * @param	object	Parser Object
+	 * @param	object	PPFrame Object
+	 * @return	void
+	 */
+	static public function displayRSSFeed($url, array $args, Parser $parser, PPFrame $frame) {
+		self::$parser = $parser;
+
+		//Check URL Whitelist
+		if (!self::checkURLWhitelist($url)) {
+			return self::error('bad_url_whitelist');
+		}
+
+		//Fetch the Feed from the URL.
+		self::fetchFeed($url);
+
+		$items = self::getItems((intval($args['max']) ? intval($args['max']) : 5), (intval($args['descriptionlength']) ? intval($args['descriptionlength']) : null));
+		if ($args['sort'] == 'oldest') {
+			$items = array_reverse($items, true);
+		}
+		$parsedItems = self::parseItems($items, $args['itemtemplate']);
+
+		return $parsedItems;
+	}
+
+	/**
+	 * Checks the provided feed URL against the whitelist and validates the URL structure.
+	 *
+	 * @access	private
+	 * @param	string	RSS Feed URL
+	 * @return	boolean	Valid URL
+	 */
+	static private function checkURLWhitelist($url) {
+		$whitelistTemplate = self::fetchTemplate('Rss_Whitelist', NS_MEDIAWIKI);
+		$whitelistTemplate = str_replace(["\r\n", "\n", "\r"], "\n", $whitelistTemplate);
+		$whitelistEntries = explode("\n", $whitelistTemplate);
+
+		$validUrl = false;
+		if (is_array($whitelistEntries)) {
+			foreach ($whitelistEntries as $filter) {
+				if (!empty($filter)) {
+					$filter = str_replace('*', '.*?', $filter);
+					if (preg_match("#".$filter."#is", $url)) {
+						$validUrl = true;
+						break;
+					}
+				}
+			}
+		}
+		return $validUrl;
+	}
+
+	/**
+	 * Sets up and fetches the feed.
+	 *
+	 * @access	private
+	 * @param	string	RSS Feed URL
+	 * @return	void
+	 */
+	static private function fetchFeed($url) {
+		global $rpCacheDuration;
+
+		self::$rss = new SimplePie();
+		self::$rss->set_feed_url($url);
+		self::$rss->enable_cache(true);
+		self::$rss->set_cache_duration(($rpCacheDuration > 0 ? $rpCacheDuration : 3600));
+		self::$rss->set_cache_location(self::$cacheFolder);
+		self::$rss->enable_order_by_date(true);
+		self::$rss->strip_htmltags();
+		self::$rss->init();
+		self::$rss->handle_content_type();
+	}
+
+	/**
+	 * Gets a limited amount of items from the feed and assembles them.
+	 *
+	 * @access	private
+	 * @param	integer	[Optional] Items to Fetch
+	 * @param	integer	[Optional] Number of characters allowed for description length.
+	 * @return	array	Array of Items
+	 */
+	static private function getItems($limit = 5, $descriptionLength = null) {
+		$items = [];
+		if (self::$rss && !self::$rss->error()) {
+			foreach (self::$rss->get_items(0, $limit) as $item) {
+				$description = trim(strip_tags($item->get_description()));
+				if ($descriptionLength !== null) {
+					$description = trim(substr($description, 0, $descriptionLength)).'...';
+				}
+				$items[] = [
+					'title'			=> strip_tags($item->get_title()),
+					'description'	=> $description,
+					'date'			=> $item->get_date('U'),
+					'author'		=> strip_tags($item->get_author()->name),
+					'link'			=> $item->get_link()
+				];
+			}
+		}
+		return $items;
+	}
+
+	/**
+	 * Parses provided items through templates and generates the feed.
+	 *
+	 * @access	private
+	 * @param	array	Array of Items
+	 * @param	string	[Optional] Item(Format) Template
+	 * @return	string	Rendered HTML/WikiText
+	 */
+	static private function parseItems($items, $itemTemplate = 'Mediawiki:Rss_item_template') {
+		$itemTemplateTag = wfMessage('rss_item_template_tag', (empty($itemTemplate) ? 'Mediawiki:Rss_item_template' : $itemTemplate))->plain();
+
+		$itemParser = new Parser();
+
+		$tags = [];
+		foreach ($items as $item) {
+			$_tempTag = $itemTemplateTag;
+			foreach ($item as $key => $value) {
+				$_tempTag = str_replace('{{{'.$key.'}}}', $value, $_tempTag)."\n";
+			}
+			$tags[] = trim($_tempTag);
+		}
+
+		$parsed = $itemParser->parse(@implode("\n", $tags), self::$parser->getTitle(), self::$parser->getOptions());
+		$parsedItems = $parsed->getText();
+
+		return $parsedItems;
+	}
+
+	/**
+	 * Fetches the built in item template or a custom specified template.
+	 *
+	 * @access	private
+	 * @return	string	Item Template
+	 */
+	static private function getItemTemplate() {
+		//Custom Built In Feed Template
+		$itemTemplate = trim(self::fetchTemplate('Rss-item', NS_MEDIAWIKI));
+
+		//Fall back to language string for the template.
+		if (empty($itemTemplate)) {
+			$itemTemplate = wfMessage('rss_item_template')->plain();
+		}
+		return $itemTemplate;
+	}
+
+	/**
+	 * Fetches a template for the specified title and namespace.
+	 *
+	 * @access	private
+	 * @param	string	Template Title
+	 * @param	string	Namespace
+	 * @return	string	Template
+	 */
+	static private function fetchTemplate($templateName, $namespace) {
+		$templateTitle		= Title::newFromText($templateName, $namespace);
+		$templatePage		= WikiPage::factory($templateTitle);
+		$templateContent	= $templatePage->getContent(Revision::RAW);
+		$templateText		= ContentHandler::getContentText($templateContent);
+
+		return $templateText;
+	}
+
+	/**
+	 * Formats error message outputs.
+	 *
+	 * @access	private
+	 * @param	string	Error key to process.
+	 * @return	string	Formatted error HTML.
+	 */
+	static private function error($errorKey) {
+		return "<span class='error'>".wfMessage($errorKey)->parse()."</span>";
+	}
+}
+?>
