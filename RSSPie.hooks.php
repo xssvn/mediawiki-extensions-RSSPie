@@ -103,7 +103,7 @@ class RSSPieHooks {
 		//Fetch the Feed from the URL.
 		self::fetchFeed($url);
 
-		$items = self::getItems((intval($args['max']) ? intval($args['max']) : 5), (intval($args['descriptionlength']) ? intval($args['descriptionlength']) : null));
+		$items = self::getItems((intval($args['max']) ? intval($args['max']) : 5), (intval($args['descriptionlength']) ? intval($args['descriptionlength']) : 200), (!empty($args['dateformat']) ? $args['dateformat'] : 'Y/m/d H:i'));
 		if ($args['sort'] == 'oldest') {
 			$items = array_reverse($items, true);
 		}
@@ -164,22 +164,21 @@ class RSSPieHooks {
 	 * Gets a limited amount of items from the feed and assembles them.
 	 *
 	 * @access	private
-	 * @param	integer	[Optional] Items to Fetch
-	 * @param	integer	[Optional] Number of characters allowed for description length.
+	 * @param	integer	Items to Fetch
+	 * @param	integer	Number of characters allowed for description length.
+	 * @param	string	PHP date function compatible format string.
 	 * @return	array	Array of Items
 	 */
-	static private function getItems($limit = 5, $descriptionLength = null) {
+	static private function getItems($limit, $descriptionLength, $dateFormat) {
 		$items = [];
 		if (self::$rss && !self::$rss->error()) {
 			foreach (self::$rss->get_items(0, $limit) as $item) {
 				$description = trim(strip_tags($item->get_description()));
-				if ($descriptionLength !== null) {
-					$description = trim(substr($description, 0, $descriptionLength)).'...';
-				}
+				$description = trim(substr($description, 0, $descriptionLength)).'...';
 				$items[] = [
 					'title'			=> strip_tags($item->get_title()),
 					'description'	=> $description,
-					'date'			=> $item->get_date('U'),
+					'date'			=> $item->get_date($dateFormat),
 					'author'		=> strip_tags($item->get_author()->name),
 					'link'			=> $item->get_link()
 				];

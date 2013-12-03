@@ -38,8 +38,6 @@ $wgHooks['ParserFirstCallInit'][]		= 'RSSPieHooks::onParserFirstCallInit';
 
 $wgResourceModules['ext.rsspie'] = [
 	'localBasePath' => __DIR__,
-	'remoteExtPath' => 'RSSPie',
-	'scripts'		=> ['js/rsspie.js'],
-	'dependencies'	=> ['jquery']
+	'remoteExtPath' => 'RSSPie'
 ];
 ?>
