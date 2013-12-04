@@ -128,7 +128,7 @@ class RSSPieHooks {
 		if (is_array($whitelistEntries)) {
 			foreach ($whitelistEntries as $filter) {
 				if (!empty($filter)) {
-					$filter = str_replace('*', '.*?', $filter);
+					$filter = str_replace('\*', '.*?', preg_quote($filter, '#'));
 					if (preg_match("#".$filter."#is", $url)) {
 						$validUrl = true;
 						break;
