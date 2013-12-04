@@ -57,7 +57,7 @@ class RSSPieHooks {
 
 			self::$cacheFolder = $wgCacheDirectory.'/feedCache';
 			if (!is_dir(self::$cacheFolder)) {
-				mkdir(self::$cacheFolder, 0775, true);
+				@mkdir(self::$cacheFolder, 0775, true);
 			}
 
 			self::$initialized = true;
