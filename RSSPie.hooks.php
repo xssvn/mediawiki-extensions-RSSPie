@@ -94,6 +94,7 @@ class RSSPieHooks {
 	 */
 	static public function displayRSSFeed($url, array $args, Parser $parser, PPFrame $frame) {
 		self::$parser = $parser;
+		self::$parser->disableCache();
 
 		//Check URL Whitelist
 		if (!self::checkURLWhitelist($url)) {
@@ -170,15 +171,26 @@ class RSSPieHooks {
 	 * @return	array	Array of Items
 	 */
 	static private function getItems($limit, $descriptionLength, $dateFormat) {
+		global $wgUser;
+
 		$items = [];
 		if (self::$rss && !self::$rss->error()) {
 			foreach (self::$rss->get_items(0, $limit) as $item) {
 				$description = trim(strip_tags($item->get_description()));
 				$description = trim(substr($description, 0, $descriptionLength)).'...';
+
+				$timeCorrection = $wgUser->getOption('timecorrection');
+				if (strpos($timeCorrection, 'Offset|') !== false) {
+					$timeCorrection = intval(str_replace('Offset|', '', $timeCorrection) * 60);
+				} else {
+					$timeCorrection = 0;
+				}
+				$timestamp = $item->get_date('U') + $timeCorrection;
+
 				$items[] = [
 					'title'			=> "<nowiki>".strip_tags($item->get_title())."</nowiki>",
 					'description'	=> "<nowiki>".$description."</nowiki>",
-					'date'			=> $item->get_date($dateFormat),
+					'date'			=> date($dateFormat, $timestamp),
 					'author'		=> "<nowiki>".strip_tags($item->get_author()->name)."</nowiki>",
 					'link'			=> $item->get_link()
 				];
