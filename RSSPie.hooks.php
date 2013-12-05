@@ -176,10 +176,10 @@ class RSSPieHooks {
 				$description = trim(strip_tags($item->get_description()));
 				$description = trim(substr($description, 0, $descriptionLength)).'...';
 				$items[] = [
-					'title'			=> strip_tags($item->get_title()),
-					'description'	=> $description,
+					'title'			=> "<nowiki>".strip_tags($item->get_title())."</nowiki>",
+					'description'	=> "<nowiki>".$description."</nowiki>",
 					'date'			=> $item->get_date($dateFormat),
-					'author'		=> strip_tags($item->get_author()->name),
+					'author'		=> "<nowiki>".strip_tags($item->get_author()->name)."</nowiki>",
 					'link'			=> $item->get_link()
 				];
 			}
