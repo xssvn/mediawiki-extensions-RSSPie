@@ -105,6 +105,12 @@ class RSSPieHooks {
 		self::fetchFeed($url);
 
 		$items = self::getItems((intval($args['max']) ? intval($args['max']) : 5), (intval($args['descriptionlength']) ? intval($args['descriptionlength']) : 200), (!empty($args['dateformat']) ? $args['dateformat'] : 'Y/m/d H:i'));
+		if ($args['filterin']){
+			$items = self::filterItems($items, 'filterin', $args['filterin']);
+		}
+		if ($args['filterout']){
+			$items = self::filterItems($items, 'filterout', $args['filterout']);
+		}
 		if ($args['sort'] == 'oldest') {
 			$items = array_reverse($items, true);
 		}
@@ -197,6 +203,51 @@ class RSSPieHooks {
 			}
 		}
 		return $items;
+	}
+
+	/**
+	 * removes filtered items from feed.
+	 *
+	 * @access	private
+	 * @param	integer	Items to Fetch
+	 * @param	string filter_type to know how we are filtering
+	 * @param	string	words we are filtering on
+	 * @return	array	Array of Items
+	 */
+	static private function filterItems($items, $filter_type, $args) {
+		$filters = explode(',' , $args );
+		$array_count = count($filters);
+
+		if ($filter_type == 'filterout'){
+			foreach ($items as $k => $v) {
+				foreach ($v as $key => $value) {
+						foreach ($filters as $filter){
+							if(stripos($value, $filter) !== false){
+								unset($items[$k]);
+							}
+						}
+				}
+			}
+		}
+
+		if ($filter_type == 'filterin'){
+			foreach ($items as $k => $v) {
+				foreach ($v as $key => $value) {
+					if ($key == 'description'){
+						foreach ($filters as $filter){
+							if(stripos($value, $filter) === false){
+								$items[$k]['count']++;
+								if($items[$k]['count'] == $array_count){
+									unset($items[$k]);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		return $items;
+
 	}
 
 	/**
