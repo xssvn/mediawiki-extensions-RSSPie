@@ -104,13 +104,14 @@ class RSSPieHooks {
 		//Fetch the Feed from the URL.
 		self::fetchFeed($url);
 
-		$items = self::getItems((intval($args['max']) ? intval($args['max']) : 5), (intval($args['descriptionlength']) ? intval($args['descriptionlength']) : 200), (!empty($args['dateformat']) ? $args['dateformat'] : 'Y/m/d H:i'));
-		if ($args['filterin']){
-			$items = self::filterItems($items, 'filterin', $args['filterin']);
+		//get more feeds to build out for filtered situations
+		if ($args['filterin'] || $args['filterout']){
+			$items = self::getFilteredItems((intval($args['max']) ? intval($args['max']) : 5), (intval($args['descriptionlength']) ? intval($args['descriptionlength']) : 200), (!empty($args['dateformat']) ? $args['dateformat'] : 'Y/m/d H:i'), (!empty($args['filterin']) ? $args['filterin'] : NULL), (!empty($args['filterout']) ? $args['filterout'] : NULL));
+		} else {
+			$items = self::getItems((intval($args['max']) ? intval($args['max']) : 5), (intval($args['descriptionlength']) ? intval($args['descriptionlength']) : 200), (!empty($args['dateformat']) ? $args['dateformat'] : 'Y/m/d H:i'));
+
 		}
-		if ($args['filterout']){
-			$items = self::filterItems($items, 'filterout', $args['filterout']);
-		}
+
 		if ($args['sort'] == 'oldest') {
 			$items = array_reverse($items, true);
 		}
@@ -206,48 +207,124 @@ class RSSPieHooks {
 	}
 
 	/**
-	 * removes filtered items from feed.
+	 * Gets a limited amount of filtered items from the feed and assembles them.
 	 *
 	 * @access	private
-	 * @param	integer	Items to Fetch
-	 * @param	string filter_type to know how we are filtering
-	 * @param	string	words we are filtering on
+	 * @param	integer	limit of items to Fetch
+	 * @param	integer	Number of characters allowed for description length.
+	 * @param	string	PHP date function compatible format string.
+	 * @param   array   array of filters to add to feed
+	 * @param   array   array of filter to remove from feed
 	 * @return	array	Array of Items
 	 */
-	static private function filterItems($items, $filter_type, $args) {
-		$filters = explode(',' , $args );
-		$array_count = count($filters);
+	static private function getFilteredItems($limit, $descriptionLength, $dateFormat, $filterin = null, $filterout= null) {
+		global $wgUser;
 
-		if ($filter_type == 'filterout'){
-			foreach ($items as $k => $v) {
-				foreach ($v as $key => $value) {
-						foreach ($filters as $filter){
-							if(stripos($value, $filter) !== false){
-								unset($items[$k]);
-							}
-						}
-				}
-			}
+		$items = [];
+		$start = 0;
+
+		if (!empty($filterin)) {
+			$filters = explode( ',' , $filterin );
+		}
+		if (!empty($filterout)) {
+			$filters_out = explode( ',', $filterout );
 		}
 
-		if ($filter_type == 'filterin'){
-			foreach ($items as $k => $v) {
-				foreach ($v as $key => $value) {
-					if ($key == 'description'){
-						foreach ($filters as $filter){
-							if(stripos($value, $filter) === false){
-								$items[$k]['count']++;
-								if($items[$k]['count'] == $array_count){
-									unset($items[$k]);
+
+		if (!empty($filters)) {
+			$i = 0;
+			while ((count($items) < $limit) && ($i < 100)) {
+				$start++;
+				if (self::$rss && !self::$rss->error()) {
+					foreach (self::$rss->get_items($start, 1) as $item) {
+						$description = trim(strip_tags($item->get_description()));
+							foreach ($filters as $filter) {
+								if (stripos($description, $filter) !== false || stripos($item->get_title(), $filter) !== false) {
+									$description = trim(substr($description, 0, $descriptionLength)).'...';
+
+									$timeCorrection = $wgUser->getOption('timecorrection');
+									if (strpos($timeCorrection, 'Offset|') !== false) {
+										$timeCorrection = intval(str_replace('Offset|', '', $timeCorrection) * 60);
+									} else {
+										$timeCorrection = 0;
+									}
+									$timestamp = $item->get_date('U') + $timeCorrection;
+
+									if ($filters_out) {
+										foreach ($filters_out as $fo) {
+											if (stripos($description, $fo) !== false || stripos($item->get_title(), $fo) !== false) {
+												continue 2;
+											}
+										}
+									}
+
+									$items[] = [
+										'title'			=> "<nowiki>".strip_tags($item->get_title())."</nowiki>",
+										'description'	=> "<nowiki>".$description."</nowiki>",
+										'date'			=> date($dateFormat, $timestamp),
+										'author'		=> "<nowiki>".strip_tags($item->get_author()->name)."</nowiki>",
+										'link'			=> $item->get_link()
+									];
+
 								}
 							}
-						}
+
 					}
+++$i;
 				}
+
+			}
+		} else {
+			$array_count = count($filters_out);
+			$i = 0;
+			while ((count($items) < $limit) && ($i < 100)){
+				$start++;
+				if (self::$rss && !self::$rss->error()) {
+					foreach (self::$rss->get_items($start, 1) as $item) {
+						$description = trim(strip_tags($item->get_description()));
+						$title = strip_tags($item->get_title());
+						$filter_not_found = 0;
+						foreach ($filters_out as $fo){
+							$check_description = stripos($description, $fo);
+							$check_title = stripos($title, $fo);
+							if($check_title !== false || $check_description !== false) {
+								continue;
+							} else {
+								$filter_not_found++;
+							}
+							if ($filter_not_found == $array_count) {
+									$description = trim(substr($description, 0, $descriptionLength)).'...';
+
+									$timeCorrection = $wgUser->getOption('timecorrection');
+									if (strpos($timeCorrection, 'Offset|') !== false) {
+										$timeCorrection = intval(str_replace('Offset|', '', $timeCorrection) * 60);
+									} else {
+										$timeCorrection = 0;
+									}
+									$timestamp = $item->get_date('U') + $timeCorrection;
+
+									$items[] = [
+										'title'			=> "<nowiki>".strip_tags($item->get_title())."</nowiki>",
+										'description'	=> "<nowiki>".$description."</nowiki>",
+										'date'			=> date($dateFormat, $timestamp),
+										'author'		=> "<nowiki>".strip_tags($item->get_author()->name)."</nowiki>",
+										'link'			=> $item->get_link()
+									];
+
+							}
+
+						}
+
+					}
+					++$i;
+
+				}
+
 			}
 		}
-		return $items;
 
+
+		return $items;
 	}
 
 	/**
