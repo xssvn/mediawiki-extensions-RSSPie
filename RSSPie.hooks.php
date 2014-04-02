@@ -104,14 +104,7 @@ class RSSPieHooks {
 		//Fetch the Feed from the URL.
 		self::fetchFeed($url);
 
-		//get more feeds to build out for filtered situations
-		if ($args['filterin'] || $args['filterout']){
-			$items = self::getFilteredItems((intval($args['max']) ? intval($args['max']) : 5), (intval($args['descriptionlength']) ? intval($args['descriptionlength']) : 200), (!empty($args['dateformat']) ? $args['dateformat'] : 'Y/m/d H:i'), (!empty($args['filterin']) ? $args['filterin'] : NULL), (!empty($args['filterout']) ? $args['filterout'] : NULL));
-		} else {
-			$items = self::getItems((intval($args['max']) ? intval($args['max']) : 5), (intval($args['descriptionlength']) ? intval($args['descriptionlength']) : 200), (!empty($args['dateformat']) ? $args['dateformat'] : 'Y/m/d H:i'));
-
-		}
-
+		$items = self::getItems((intval($args['max']) ? intval($args['max']) : 5), (intval($args['descriptionlength']) ? intval($args['descriptionlength']) : 200), (!empty($args['dateformat']) ? $args['dateformat'] : 'Y/m/d H:i'), $args['filterin'], $args['filterout']);
 		if ($args['sort'] == 'oldest') {
 			$items = array_reverse($items, true);
 		}
@@ -175,15 +168,62 @@ class RSSPieHooks {
 	 * @param	integer	Items to Fetch
 	 * @param	integer	Number of characters allowed for description length.
 	 * @param	string	PHP date function compatible format string.
+	 * @param	string	[Optional] Comma delimited list of words to filter in with.(Show only entries with these words.)
+	 * @param	string	[Optional] Comma delimited list of words to filter out with.(Remove entries with these words.)
 	 * @return	array	Array of Items
 	 */
-	static private function getItems($limit, $descriptionLength, $dateFormat) {
+	static private function getItems($limit, $descriptionLength, $dateFormat, $filterIn = null, $filterOut = null) {
 		global $wgUser;
+
+		if ($filterIn !== null && !empty($filterIn)) {
+			$filterIn = explode(',', trim($filterIn, ','));
+		} else {
+			$filterIn = [];
+		}
+		if ($filterOut !== null && !empty($filterOut)) {
+			$filterOut = explode(',', trim($filterOut, ','));
+		} else {
+			$filterOut = [];
+		}
 
 		$items = [];
 		if (self::$rss && !self::$rss->error()) {
-			foreach (self::$rss->get_items(0, $limit) as $item) {
+			$loopCount = 0;
+			while ($loopCount < 100) {
+				$foundItem = false;
+				if (count($items) >= $limit) {
+					//If the total items added hits the limit then we are done.
+					break;
+				}
+
+				$item = self::$rss->get_item($loopCount);
+
+				if (empty($item)) {
+					//No more items in the feed.
+					break;
+				}
+
 				$description = trim(strip_tags($item->get_description()));
+				if ((is_array($filterIn) && count($filterIn)) || (is_array($filterOut) && count($filterOut))) {
+					foreach ($filterIn as $filter) {
+						if (stripos($description, $filter) !== false) {
+							$foundItem = true;
+							break;
+						}
+					}
+					foreach ($filterOut as $filter) {
+						if (stripos($description, $filter) !== false) {
+							$foundItem = false;
+							break;
+						}
+					}
+				} else {
+					$foundItem = true;
+				}
+				if ($foundItem == false) {
+					$loopCount++;
+					continue;
+				}
 				$description = trim(substr($description, 0, $descriptionLength)).'...';
 
 				$timeCorrection = $wgUser->getOption('timecorrection');
@@ -194,136 +234,20 @@ class RSSPieHooks {
 				}
 				$timestamp = $item->get_date('U') + $timeCorrection;
 
-				$items[] = [
-					'title'			=> "<nowiki>".strip_tags($item->get_title())."</nowiki>",
-					'description'	=> "<nowiki>".$description."</nowiki>",
-					'date'			=> date($dateFormat, $timestamp),
-					'author'		=> "<nowiki>".strip_tags($item->get_author()->name)."</nowiki>",
-					'link'			=> $item->get_link()
-				];
-			}
-		}
-		return $items;
-	}
+				if ($foundItem == true) {
+					$items[] = [
+						'title'			=> "<nowiki>".strip_tags($item->get_title())."</nowiki>",
+						'description'	=> "<nowiki>".$description."</nowiki>",
+						'date'			=> date($dateFormat, $timestamp),
+						'author'		=> "<nowiki>".strip_tags($item->get_author()->name)."</nowiki>",
+						'link'			=> $item->get_link()
+					];
 
-	/**
-	 * Gets a limited amount of filtered items from the feed and assembles them.
-	 *
-	 * @access	private
-	 * @param	integer	limit of items to Fetch
-	 * @param	integer	Number of characters allowed for description length.
-	 * @param	string	PHP date function compatible format string.
-	 * @param   array   array of filters to add to feed
-	 * @param   array   array of filter to remove from feed
-	 * @return	array	Array of Items
-	 */
-	static private function getFilteredItems($limit, $descriptionLength, $dateFormat, $filterin = null, $filterout= null) {
-		global $wgUser;
-
-		$items = [];
-		$start = 0;
-
-		if (!empty($filterin)) {
-			$filters = explode( ',' , $filterin );
-		}
-		if (!empty($filterout)) {
-			$filters_out = explode( ',', $filterout );
-		}
-
-
-		if (!empty($filters)) {
-			$i = 0;
-			while ((count($items) < $limit) && ($i < 100)) {
-				$start++;
-				if (self::$rss && !self::$rss->error()) {
-					foreach (self::$rss->get_items($start, 1) as $item) {
-						$description = trim(strip_tags($item->get_description()));
-							foreach ($filters as $filter) {
-								if (stripos($description, $filter) !== false || stripos($item->get_title(), $filter) !== false) {
-									$description = trim(substr($description, 0, $descriptionLength)).'...';
-
-									$timeCorrection = $wgUser->getOption('timecorrection');
-									if (strpos($timeCorrection, 'Offset|') !== false) {
-										$timeCorrection = intval(str_replace('Offset|', '', $timeCorrection) * 60);
-									} else {
-										$timeCorrection = 0;
-									}
-									$timestamp = $item->get_date('U') + $timeCorrection;
-
-									if ($filters_out) {
-										foreach ($filters_out as $fo) {
-											if (stripos($description, $fo) !== false || stripos($item->get_title(), $fo) !== false) {
-												continue 2;
-											}
-										}
-									}
-
-									$items[] = [
-										'title'			=> "<nowiki>".strip_tags($item->get_title())."</nowiki>",
-										'description'	=> "<nowiki>".$description."</nowiki>",
-										'date'			=> date($dateFormat, $timestamp),
-										'author'		=> "<nowiki>".strip_tags($item->get_author()->name)."</nowiki>",
-										'link'			=> $item->get_link()
-									];
-
-								}
-							}
-
-					}
-++$i;
+					$loopCount++;
+					continue;
 				}
-
-			}
-		} else {
-			$array_count = count($filters_out);
-			$i = 0;
-			while ((count($items) < $limit) && ($i < 100)){
-				$start++;
-				if (self::$rss && !self::$rss->error()) {
-					foreach (self::$rss->get_items($start, 1) as $item) {
-						$description = trim(strip_tags($item->get_description()));
-						$title = strip_tags($item->get_title());
-						$filter_not_found = 0;
-						foreach ($filters_out as $fo){
-							$check_description = stripos($description, $fo);
-							$check_title = stripos($title, $fo);
-							if($check_title !== false || $check_description !== false) {
-								continue;
-							} else {
-								$filter_not_found++;
-							}
-							if ($filter_not_found == $array_count) {
-									$description = trim(substr($description, 0, $descriptionLength)).'...';
-
-									$timeCorrection = $wgUser->getOption('timecorrection');
-									if (strpos($timeCorrection, 'Offset|') !== false) {
-										$timeCorrection = intval(str_replace('Offset|', '', $timeCorrection) * 60);
-									} else {
-										$timeCorrection = 0;
-									}
-									$timestamp = $item->get_date('U') + $timeCorrection;
-
-									$items[] = [
-										'title'			=> "<nowiki>".strip_tags($item->get_title())."</nowiki>",
-										'description'	=> "<nowiki>".$description."</nowiki>",
-										'date'			=> date($dateFormat, $timestamp),
-										'author'		=> "<nowiki>".strip_tags($item->get_author()->name)."</nowiki>",
-										'link'			=> $item->get_link()
-									];
-
-							}
-
-						}
-
-					}
-					++$i;
-
-				}
-
 			}
 		}
-
-
 		return $items;
 	}
 
