@@ -94,8 +94,8 @@ class RSSPieHooks {
 	 */
 	static public function displayRSSFeed($url, array $args, Parser $parser, PPFrame $frame) {
 		self::$parser = $parser;
-
-        // This is causing Mobile Frontend to herp/derp on the context switch.
+        
+		// This is causing Mobile Frontend to herp/derp on the context switch.
         // TODO: Write a more easier cache invalidator than just killing parser cache
         // self::$parser->disableCache();
 
