@@ -40,4 +40,12 @@ $wgResourceModules['ext.rsspie'] = [
 	'localBasePath' => __DIR__,
 	'remoteExtPath' => 'RSSPie'
 ];
-?>
+
+/**************/
+/*  Settings  */
+/**************/
+
+// The maximum amount of time that RSS feed output can be cached before becoming stale
+if (!isset($wgRSSPieCacheTime)) {
+	$wgRSSPieCacheTime = 3600; // one hour
+}
