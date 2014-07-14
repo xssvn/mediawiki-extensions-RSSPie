@@ -49,3 +49,5 @@ $wgResourceModules['ext.rsspie'] = [
 if (!isset($wgRSSPieCacheTime)) {
 	$wgRSSPieCacheTime = 3600; // one hour
 }
+
+$wgMessagesDirs['RSSPie'] = __DIR__ .'/i18n';
