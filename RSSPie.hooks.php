@@ -48,7 +48,7 @@ class RSSPieHooks {
 	 * @return	void
 	 */
 	static public function init() {
-		global $wgCacheDirectory;
+		global $wgCacheDirectory, $wgOut;
 
 		if (!self::$initialized) {
 			define('RP_EXT_DIR', __DIR__);
@@ -59,6 +59,8 @@ class RSSPieHooks {
 			if (!is_dir(self::$cacheFolder)) {
 				@mkdir(self::$cacheFolder, 0775, true);
 			}
+
+			$wgOut->addModules('ext.rsspie');
 
 			self::$initialized = true;
 		}
@@ -72,11 +74,6 @@ class RSSPieHooks {
 	 * @return	boolean	true
 	 */
 	static public function onParserFirstCallInit(Parser &$parser) {
-		global $wgOut;
-		self::init();
-
-		$wgOut->addModules('ext.rsspie');
-
 		$parser->setHook('rss', 'RSSPieHooks::displayRSSFeed');
 
 		return true;
@@ -90,19 +87,21 @@ class RSSPieHooks {
 	 * @param	array	Array of arguments passed to tag.
 	 * @param	object	Parser Object
 	 * @param	object	PPFrame Object
-	 * @return	void
+	 * @return	mixed	array|error
 	 */
 	static public function displayRSSFeed($url, array $args, Parser $parser, PPFrame $frame) {
-		self::$parser = $parser;
-
-		// Set max amount of time that the generated content can be cached
 		global $wgRSSPieCacheTime;
-		$parser->getOutput()->updateCacheExpiry($wgRSSPieCacheTime);
+
+		self::init();
+		self::$parser = $parser;
 
 		//Check URL Whitelist
 		if (!self::checkURLWhitelist($url)) {
 			return self::error('bad_url_whitelist');
 		}
+
+		// Set max amount of time that the generated content can be cached
+		$parser->getOutput()->updateCacheExpiry($wgRSSPieCacheTime);
 
 		//Fetch the Feed from the URL.
 		self::fetchFeed($url);
@@ -327,4 +326,3 @@ class RSSPieHooks {
 		return "<span class='error'>".wfMessage($errorKey)->parse()."</span>";
 	}
 }
-?>

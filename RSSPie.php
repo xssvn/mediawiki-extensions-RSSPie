@@ -20,7 +20,7 @@ $credits = [
 	'name'				=> 'RSS Pie',
 	'author'			=> 'Alexia E. Smith, Curse Inc&copy;',
 	'descriptionmsg'	=> 'rsspie_description',
-	'version'			=> '1.0' 
+	'version'			=> '1.1'
 ];
 $wgExtensionCredits['parserhook'][] = $credits;
 
@@ -29,7 +29,7 @@ $wgExtensionCredits['parserhook'][] = $credits;
 /******************************************/
 $extDir = dirname(__FILE__);
 
-
+$wgMessagesDirs['RSSPie'] = __DIR__ .'/i18n';
 $wgExtensionMessagesFiles['RSSPie']		= "{$extDir}/RSSPie.i18n.php";
 
 $wgAutoloadClasses['RSSPieHooks']		= "{$extDir}/RSSPie.hooks.php";
@@ -49,5 +49,3 @@ $wgResourceModules['ext.rsspie'] = [
 if (!isset($wgRSSPieCacheTime)) {
 	$wgRSSPieCacheTime = 3600; // one hour
 }
-
-$wgMessagesDirs['RSSPie'] = __DIR__ .'/i18n';
