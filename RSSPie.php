@@ -27,9 +27,10 @@ $wgExtensionCredits['parserhook'][] = $credits;
 /******************************************/
 /* Language Strings, Page Aliases, Hooks  */
 /******************************************/
-$extDir = dirname(__FILE__);
+$extDir = __DIR__;
+define('RP_EXT_DIR', __DIR__);
 
-$wgMessagesDirs['RSSPie'] = __DIR__ .'/i18n';
+$wgMessagesDirs['RSSPie']				= "{$extDir}/i18n";
 $wgExtensionMessagesFiles['RSSPie']		= "{$extDir}/RSSPie.i18n.php";
 
 $wgAutoloadClasses['RSSPieHooks']		= "{$extDir}/RSSPie.hooks.php";

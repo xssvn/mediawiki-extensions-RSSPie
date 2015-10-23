@@ -51,8 +51,6 @@ class RSSPieHooks {
 		global $wgCacheDirectory, $wgOut;
 
 		if (!self::$initialized) {
-			define('RP_EXT_DIR', __DIR__);
-
 			require_once(RP_EXT_DIR.'/classes/SimplePie.php');
 
 			self::$cacheFolder = $wgCacheDirectory.'/feedCache';
