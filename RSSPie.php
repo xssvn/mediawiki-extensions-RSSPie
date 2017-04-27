@@ -12,41 +12,15 @@
  *
  **/
 
-/******************************************/
-/* Credits								  */
-/******************************************/
-$credits = [
-	'path'				=> __FILE__,
-	'name'				=> 'RSS Pie',
-	'author'			=> 'Alexia E. Smith, Curse Inc&copy;',
-	'descriptionmsg'	=> 'rsspie_description',
-	'version'			=> '1.1'
-];
-$wgExtensionCredits['parserhook'][] = $credits;
-
-/******************************************/
-/* Language Strings, Page Aliases, Hooks  */
-/******************************************/
-$extDir = __DIR__;
-define('RP_EXT_DIR', __DIR__);
-
-$wgMessagesDirs['RSSPie']				= "{$extDir}/i18n";
-$wgExtensionMessagesFiles['RSSPie']		= "{$extDir}/RSSPie.i18n.php";
-
-$wgAutoloadClasses['RSSPieHooks']		= "{$extDir}/RSSPie.hooks.php";
-
-$wgHooks['ParserFirstCallInit'][]		= 'RSSPieHooks::onParserFirstCallInit';
-
-$wgResourceModules['ext.rsspie'] = [
-	'localBasePath' => __DIR__,
-	'remoteExtPath' => 'RSSPie'
-];
-
-/**************/
-/*  Settings  */
-/**************/
-
-// The maximum amount of time that RSS feed output can be cached before becoming stale
-if (!isset($wgRSSPieCacheTime)) {
-	$wgRSSPieCacheTime = 3600; // one hour
+if ( function_exists( 'wfLoadExtension' ) ) {
+	wfLoadExtension( 'RSSPie' );
+	// Keep i18n globals so mergeMessageFileList.php doesn't break
+	$wgMessagesDirs['RSSPie'] = __DIR__ . '/i18n';
+	wfWarn(
+		'Deprecated PHP entry point used for RSSPie extension. Please use wfLoadExtension instead, ' .
+		'see https://www.mediawiki.org/wiki/Extension_registration for more details.'
+	);
+	return;
+ } else {
+	die( 'This version of the RSSPie extension requires MediaWiki 1.25+' );
 }
