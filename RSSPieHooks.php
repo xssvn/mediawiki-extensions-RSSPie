@@ -116,6 +116,7 @@ class RSSPieHooks {
 
 		self::$rss = new SimplePie();
 		self::$rss->set_feed_url($url);
+		self::$rss->enable_cache(false);
 		self::$rss->enable_order_by_date(true);
 		self::$rss->strip_htmltags();
 		self::$rss->init();
