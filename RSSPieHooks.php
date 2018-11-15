@@ -55,6 +55,17 @@ class RSSPieHooks {
 
 		self::$parser = $parser;
 
+		$defaultArgs = [
+			'max' => 5,
+			'descriptionlength' => 200,
+			'dateformat' => 'Y/m/d H:i',
+			'filterin' => null,
+			'filterout' => null,
+			'sort' => 'newest',
+			'itemtemplate' => 'Mediawiki:Rss_item_template',
+		];
+		$args = array_merge($defaultArgs, $args);
+
 		//Check URL Whitelist
 		if (!self::checkURLWhitelist($url)) {
 			return self::error('bad_url_whitelist');
@@ -63,12 +74,18 @@ class RSSPieHooks {
 		wfDebug(__METHOD__.": Fetching uncached RSS feed - ".$url);
 
 		// Set max amount of time that the generated content can be cached
-		$parser->getOutput()->updateCacheExpiry($wgRSSPieCacheTime);
+		self::$parser->getOutput()->updateCacheExpiry($wgRSSPieCacheTime);
 
 		//Fetch the Feed from the URL.
 		self::fetchFeed($url);
 
-		$items = self::getItems((intval($args['max']) ? intval($args['max']) : 5), (intval($args['descriptionlength']) ? intval($args['descriptionlength']) : 200), (!empty($args['dateformat']) ? $args['dateformat'] : 'Y/m/d H:i'), $args['filterin'], $args['filterout']);
+		$items = self::getItems(
+			intval($args['max']),
+			intval($args['descriptionlength']),
+			$args['dateformat'],
+			$args['filterin'],
+			$args['filterout']
+		);
 		if ($args['sort'] == 'oldest') {
 			$items = array_reverse($items, true);
 		}
@@ -224,8 +241,6 @@ class RSSPieHooks {
 	static private function parseItems($items, $itemTemplate = 'Mediawiki:Rss_item_template') {
 		$itemTemplateTag = wfMessage('rss_item_template_tag', (empty($itemTemplate) ? 'Mediawiki:Rss_item_template' : $itemTemplate))->plain();
 
-		$itemParser = new Parser();
-
 		$tags = [];
 		foreach ($items as $item) {
 			$_tempTag = $itemTemplateTag;
@@ -235,10 +250,7 @@ class RSSPieHooks {
 			$tags[] = trim($_tempTag);
 		}
 
-		$parsed = $itemParser->parse(@implode("\n", $tags), self::$parser->getTitle(), self::$parser->getOptions());
-		$parsedItems = $parsed->getText();
-
-		return $parsedItems;
+		return self::$parser->recursiveTagParse(implode("\n", $tags));
 	}
 
 	/**
