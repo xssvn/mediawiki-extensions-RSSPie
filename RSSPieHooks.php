@@ -6,9 +6,9 @@
  *
  * @author		Alex Smith
  * @copyright	(c) 2013 Curse Inc.
- * @license		All Rights Reserved
+ * @license		GNU General Public License v2.0 or later
  * @package		RSS Pie
- * @link		http://www.curse.com/
+ * @link		https://gitlab.com/hydrawiki
  *
  **/
 
