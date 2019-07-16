@@ -203,7 +203,7 @@ class RSSPieHooks {
 					$loopCount++;
 					continue;
 				}
-				$description = trim(substr($description, 0, $descriptionLength)).'...';
+				$description = trim(mb_substr($description, 0, $descriptionLength)).'...';
 
 				$timeCorrection = $wgUser->getOption('timecorrection');
 				if (strpos($timeCorrection, 'Offset|') !== false) {
