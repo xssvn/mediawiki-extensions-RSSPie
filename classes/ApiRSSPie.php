@@ -1,0 +1,152 @@
+<?php
+/**
+ * Curse Inc.
+ * RSS Pie
+ * RSS Pie API
+ * Renders <rss> tag content on demand so pages containing the tag never
+ * block on a slow feed. This is the only code path that fetches feeds
+ * over the network.
+ *
+ * @author		Alex Smith
+ * @copyright	(c) 2013 Curse Inc.
+ * @license		GNU General Public License v2.0 or later
+ * @package		RSS Pie
+ * @link		https://gitlab.com/hydrawiki
+ *
+ **/
+
+use MediaWiki\MediaWikiServices;
+use MediaWiki\Title\Title;
+
+class ApiRSSPie extends ApiBase
+{
+	/**
+	 * @access	public
+	 */
+	public function execute()
+	{
+		$params = $this->extractRequestParams();
+
+		$result = ["html" => null];
+		if (!RSSPieFeed::checkURLWhitelist($params["url"])) {
+			$result["error"] = "whitelist";
+		} else {
+			$args = [
+				"url" => $params["url"],
+				"max" => $params["max"],
+				"descriptionlength" => $params["descriptionlength"],
+				"filterin" => $params["filterin"],
+				"filterout" => $params["filterout"],
+				"sort" => $params["sort"],
+			];
+			$rows = RSSPieFeed::getRows($args);
+			if ($rows === null) {
+				$result["error"] = "fetch";
+			} else {
+				// The item template parse is the same for every viewer of a
+				// page, so cache the rendered HTML slightly shorter than the
+				// rows it was built from.
+				$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
+				$htmlKey = $cache->makeKey(
+					"rsspie",
+					"html",
+					RSSPieFeed::getCacheKey($args),
+					sha1(
+						$params["itemtemplate"] . "\n" .
+						$params["dateformat"] . "\n" .
+						$params["page"] . "\n" .
+						$this->getContext()->getLanguage()->getCode()
+					),
+				);
+				$result["html"] = $cache->getWithSetCallback(
+					$htmlKey,
+					max(60, RSSPieFeed::getCacheTime() - 300),
+					function () use ($rows, $params) {
+						return $this->parse(
+							RSSPieFeed::renderTags(
+								$rows,
+								$params["itemtemplate"],
+								$params["dateformat"],
+							),
+							$params["page"],
+						);
+					},
+					["lockTSE" => 30],
+				);
+			}
+		}
+
+		$this->getResult()->addValue(null, $this->getModuleName(), $result);
+	}
+
+	/**
+	 * Parses item template wikitext into HTML outside of a page parse.
+	 * The item template page is expanded with the same machinery a normal
+	 * page render uses.
+	 *
+	 * @access	private
+	 * @param	string	Wikitext
+	 * @param	string	[Optional] Page the wikitext belongs to, used as template expansion context.
+	 * @return	string	HTML
+	 */
+	private function parse($wikitext, $pageName)
+	{
+		$title = $pageName ? Title::newFromText($pageName) : null;
+		if (!$title) {
+			$title = Title::newMainPage();
+		}
+
+		$services = MediaWikiServices::getInstance();
+		$parser = $services->getParserFactory()->create();
+		$options = ParserOptions::newFromContext($this->getContext());
+
+		return $parser->parse($wikitext, $title, $options)->getRawText();
+	}
+
+	/**
+	 * @access	public
+	 * @return	array	Parameters
+	 */
+	public function getAllowedParams()
+	{
+		return [
+			"url" => [
+				ApiBase::PARAM_TYPE => "string",
+				ApiBase::PARAM_REQUIRED => true,
+			],
+			"max" => [
+				ApiBase::PARAM_TYPE => "integer",
+				ApiBase::PARAM_DFLT => 5,
+				ApiBase::PARAM_MIN => 1,
+				ApiBase::PARAM_MAX => 100,
+			],
+			"descriptionlength" => [
+				ApiBase::PARAM_TYPE => "integer",
+				ApiBase::PARAM_DFLT => 200,
+				ApiBase::PARAM_MIN => 0,
+				ApiBase::PARAM_MAX => 10000,
+			],
+			"dateformat" => [
+				ApiBase::PARAM_TYPE => "string",
+				ApiBase::PARAM_DFLT => "Y/m/d H:i",
+			],
+			"filterin" => [
+				ApiBase::PARAM_TYPE => "string",
+			],
+			"filterout" => [
+				ApiBase::PARAM_TYPE => "string",
+			],
+			"sort" => [
+				ApiBase::PARAM_TYPE => "string",
+				ApiBase::PARAM_DFLT => "newest",
+			],
+			"itemtemplate" => [
+				ApiBase::PARAM_TYPE => "string",
+				ApiBase::PARAM_DFLT => "Mediawiki:Rss_item_template",
+			],
+			"page" => [
+				ApiBase::PARAM_TYPE => "string",
+			],
+		];
+	}
+}

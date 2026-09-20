@@ -1,27 +1,36 @@
 {
 	"name": "RSS Pie",
-	"version": "2.1.0",
-	"author": [
-		"Alexia E. Smith",
-		"Hydra Wiki Platform Team"
-	],
+	"version": "2.3.0",
+	"author": ["Alexia E. Smith", "Hydra Wiki Platform Team"],
 	"descriptionmsg": "rsspie_description",
 	"license-name": "GPL-2.0-or-later",
 	"type": "parserhook",
 	"requires": {
-		"MediaWiki": ">= 1.29.0"
+		"MediaWiki": ">= 1.45.0"
 	},
 	"MessagesDirs": {
-		"RSSPie": [
-			"i18n"
-		]
+		"RSSPie": ["i18n"]
 	},
 	"AutoloadClasses": {
+		"ApiRSSPie": "classes/ApiRSSPie.php",
+		"RSSPieFeed": "classes/RSSPieFeed.php",
 		"RSSPieHooks": "RSSPieHooks.php",
 		"SimplePie": "classes/SimplePie.php"
 	},
 	"Hooks": {
 		"ParserFirstCallInit": "RSSPieHooks::onParserFirstCallInit"
+	},
+	"APIModules": {
+		"rsspie": "ApiRSSPie"
+	},
+	"ResourceModules": {
+		"ext.rsspie": {
+			"localBasePath": "modules/ext.rsspie",
+			"remoteExtPath": "RSSPie/modules/ext.rsspie",
+			"scripts": ["ext.rsspie.js"],
+			"dependencies": ["mediawiki.api"],
+			"targets": ["desktop", "mobile"]
+		}
 	},
 	"config": {
 		"RSSPieCacheTime": 3600
