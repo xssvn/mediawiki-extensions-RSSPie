@@ -302,11 +302,11 @@ class RSSPieFeed
 	 * The shared cache used for feed rows and whitelist lookups.
 	 *
 	 * @access	private
-	 * @return	object	WANObjectCache
+	 * @return	\Wikimedia\ObjectCache\WANObjectCache
 	 */
 	private static function getCache()
 	{
-		return MediaWikiServices::getInstance()->getMainWANObjectCache();
+		return MediaWikiServices::getInstance()->getWANObjectCache();
 	}
 
 	/**

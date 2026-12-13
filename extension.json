@@ -6,7 +6,7 @@
 	"license-name": "GPL-2.0-or-later",
 	"type": "parserhook",
 	"requires": {
-		"MediaWiki": ">= 1.45.0"
+		"MediaWiki": ">= 1.47.0"
 	},
 	"MessagesDirs": {
 		"RSSPie": ["i18n"]
@@ -15,8 +15,20 @@
 		"ApiRSSPie": "classes/ApiRSSPie.php",
 		"RSSPieFeed": "classes/RSSPieFeed.php",
 		"RSSPieHooks": "RSSPieHooks.php",
+		"RSSPieParsoidHandler": "classes/RSSPieParsoidHandler.php",
 		"SimplePie": "classes/SimplePie.php"
 	},
+	"ParsoidModules": [
+		{
+			"name": "RSSPie",
+			"tags": [
+				{
+					"name": "rss",
+					"handler": "RSSPieParsoidHandler"
+				}
+			]
+		}
+	],
 	"Hooks": {
 		"ParserFirstCallInit": "RSSPieHooks::onParserFirstCallInit"
 	},

@@ -15,8 +15,12 @@
  *
  **/
 
+use MediaWiki\Api\ApiBase;
 use MediaWiki\MediaWikiServices;
+use MediaWiki\Parser\ParserOptions;
 use MediaWiki\Title\Title;
+use Wikimedia\ParamValidator\ParamValidator;
+use Wikimedia\ParamValidator\TypeDef\IntegerDef;
 
 class ApiRSSPie extends ApiBase
 {
@@ -46,7 +50,7 @@ class ApiRSSPie extends ApiBase
 				// The item template parse is the same for every viewer of a
 				// page, so cache the rendered HTML slightly shorter than the
 				// rows it was built from.
-				$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
+				$cache = MediaWikiServices::getInstance()->getWANObjectCache();
 				$htmlKey = $cache->makeKey(
 					"rsspie",
 					"html",
@@ -100,7 +104,7 @@ class ApiRSSPie extends ApiBase
 		$parser = $services->getParserFactory()->create();
 		$options = ParserOptions::newFromContext($this->getContext());
 
-		return $parser->parse($wikitext, $title, $options)->getRawText();
+		return $parser->parse($wikitext, $title, $options)->getContentHolderText();
 	}
 
 	/**
@@ -111,41 +115,41 @@ class ApiRSSPie extends ApiBase
 	{
 		return [
 			"url" => [
-				ApiBase::PARAM_TYPE => "string",
-				ApiBase::PARAM_REQUIRED => true,
+				ParamValidator::PARAM_TYPE => "string",
+				ParamValidator::PARAM_REQUIRED => true,
 			],
 			"max" => [
-				ApiBase::PARAM_TYPE => "integer",
-				ApiBase::PARAM_DFLT => 5,
-				ApiBase::PARAM_MIN => 1,
-				ApiBase::PARAM_MAX => 100,
+				ParamValidator::PARAM_TYPE => "integer",
+				ParamValidator::PARAM_DEFAULT => 5,
+				IntegerDef::PARAM_MIN => 1,
+				IntegerDef::PARAM_MAX => 100,
 			],
 			"descriptionlength" => [
-				ApiBase::PARAM_TYPE => "integer",
-				ApiBase::PARAM_DFLT => 200,
-				ApiBase::PARAM_MIN => 0,
-				ApiBase::PARAM_MAX => 10000,
+				ParamValidator::PARAM_TYPE => "integer",
+				ParamValidator::PARAM_DEFAULT => 200,
+				IntegerDef::PARAM_MIN => 0,
+				IntegerDef::PARAM_MAX => 10000,
 			],
 			"dateformat" => [
-				ApiBase::PARAM_TYPE => "string",
-				ApiBase::PARAM_DFLT => "Y/m/d H:i",
+				ParamValidator::PARAM_TYPE => "string",
+				ParamValidator::PARAM_DEFAULT => "Y/m/d H:i",
 			],
 			"filterin" => [
-				ApiBase::PARAM_TYPE => "string",
+				ParamValidator::PARAM_TYPE => "string",
 			],
 			"filterout" => [
-				ApiBase::PARAM_TYPE => "string",
+				ParamValidator::PARAM_TYPE => "string",
 			],
 			"sort" => [
-				ApiBase::PARAM_TYPE => "string",
-				ApiBase::PARAM_DFLT => "newest",
+				ParamValidator::PARAM_TYPE => "string",
+				ParamValidator::PARAM_DEFAULT => "newest",
 			],
 			"itemtemplate" => [
-				ApiBase::PARAM_TYPE => "string",
-				ApiBase::PARAM_DFLT => "Mediawiki:Rss_item_template",
+				ParamValidator::PARAM_TYPE => "string",
+				ParamValidator::PARAM_DEFAULT => "Mediawiki:Rss_item_template",
 			],
 			"page" => [
-				ApiBase::PARAM_TYPE => "string",
+				ParamValidator::PARAM_TYPE => "string",
 			],
 		];
 	}

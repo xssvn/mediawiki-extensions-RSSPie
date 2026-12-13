@@ -12,6 +12,9 @@
  *
  **/
 
+use MediaWiki\Parser\Parser;
+use MediaWiki\Parser\PPFrame;
+
 class RSSPieHooks
 {
 	/**
@@ -40,6 +43,7 @@ class RSSPieHooks
 	 * @param	array	Array of arguments passed to tag.
 	 * @param	object	Parser Object
 	 * @param	object	PPFrame Object
+	 * @param	boolean	Whether to return fully parsed HTML instead of half-parsed.
 	 * @return	mixed	array|error
 	 */
 	public static function displayRSSFeed(
@@ -47,6 +51,7 @@ class RSSPieHooks
 		array $args,
 		Parser $parser,
 		PPFrame $frame,
+		bool $fullyParse = false,
 	) {
 		$defaultArgs = [
 			"url" => $url,
@@ -74,7 +79,7 @@ class RSSPieHooks
 		}
 
 		// Set max amount of time that the generated content can be cached
-		$parser->getOutput()->updateCacheExpiry(RSSPieFeed::getCacheTime());
+		$parser->getOutput()->updateCacheExpiry(RSSPieFeed::getCacheTime(), "RSSPie");
 
 		//Never fetch the feed while rendering a page; output a placeholder instead.
 		$rows = RSSPieFeed::getRows($args, false);
@@ -88,7 +93,11 @@ class RSSPieHooks
 			$args["dateformat"],
 		);
 
-		return $parser->recursiveTagParse($wikitext);
+		// recursiveTagParse() leaves strip markers for the outer parser to
+		// unstrip; callers that discard the parser must fully parse instead.
+		return $fullyParse
+			? $parser->recursiveTagParseFully($wikitext)
+			: $parser->recursiveTagParse($wikitext);
 	}
 
 	/**
