@@ -1,4 +1,6 @@
 <?php
+// SPDX-License-Identifier: BSD-3-Clause
+
 class RSSPieDate
 {
 	private const MONTH = [
