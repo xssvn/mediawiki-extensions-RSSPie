@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:a03="http://purl.org/atom/ns#">
+	<title>XHTML constructs</title>
+	<link rel="alternate" href="https://example.com/"/>
+	<entry>
+		<title type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml">Lead <b>bold</b><br/>after <img src="i.png" alt="a&amp;b"/> tail<span class="k" xml:lang="en">span</span>end</div></title>
+		<link href="https://example.com/1"/>
+	</entry>
+	<entry>
+		<title>nested list summary</title>
+		<summary type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Para <em>em</em> &amp; more</p><ul><li>one</li><li>two</li></ul></div></summary>
+		<link href="https://example.com/2"/>
+	</entry>
+	<entry>
+		<title>foreign child content</title>
+		<content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml">text <x:y xmlns:x="urn:x" k="v">foreign</x:y> after<!-- comment --><![CDATA[<cd>]]></div></content>
+		<link href="https://example.com/3"/>
+	</entry>
+	<entry>
+		<title xmlns="">plain <b>child</b> inside a title</title>
+		<link href="https://example.com/4"/>
+	</entry>
+	<entry>
+		<title xmlns=""><div xmlns="http://www.w3.org/1999/xhtml" class="k" xml:lang="en">xhtml child</div> tail</title>
+		<link href="https://example.com/5"/>
+	</entry>
+	<entry>
+		<title>atom 0.3 mode xml</title>
+		<a03:summary mode="xml"><div xmlns="http://www.w3.org/1999/xhtml">x <b>y</b><br/></div></a03:summary>
+		<link href="https://example.com/6"/>
+	</entry>
+</feed>

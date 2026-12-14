@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:base="https://base.example.com/root/">
+	<title>xml:base</title>
+	<link rel="alternate" href="https://link.example.com/"/>
+	<entry><title>feed base wins over feed link</title><link href="x"/></entry>
+	<entry xml:base="sub/"><title>entry base relative</title><link href="y"/></entry>
+	<entry xml:base="https://abs.example.com/dir/"><title>entry base absolute</title><link href="z"/></entry>
+	<entry><title>link base absolute</title><link xml:base="/abs/" href="w"/></entry>
+	<entry><title>link base relative</title><link xml:base="../up/" href="v"/></entry>
+	<entry><title>link base unresolvable</title><link xml:base="http://[bad" href="u"/></entry>
+</feed>

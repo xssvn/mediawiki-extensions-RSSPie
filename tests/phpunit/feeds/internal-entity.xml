@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rss [
+	<!ENTITY site "Example &amp; Co">
+	<!ENTITY copy "Copyright 2025">
+]>
+<rss version="2.0"><channel><title>&site;</title><link>https://example.com/</link>
+	<item><title>&site; news</title><description>&site; &copy; item</description><link>https://example.com/1</link><pubDate>Mon, 01 Dec 2025 10:00:00 +0000</pubDate></item>
+</channel></rss>

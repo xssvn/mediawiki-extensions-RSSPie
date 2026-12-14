@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>Relative links against the feed link</title>
+	<link rel="alternate" href="https://example.com/blog/"/>
+	<entry><title>relative root</title><link rel="alternate" href="/r"/></entry>
+	<entry><title>relative path</title><link rel="alternate" href="p/q"/></entry>
+	<entry><title>dot segments</title><link rel="alternate" href="../up/./down/../x"/></entry>
+	<entry><title>query only</title><link rel="alternate" href="?q=1"/></entry>
+	<entry><title>fragment only</title><link rel="alternate" href="#frag"/></entry>
+	<entry><title>empty href</title><link rel="alternate" href=""/></entry>
+</feed>

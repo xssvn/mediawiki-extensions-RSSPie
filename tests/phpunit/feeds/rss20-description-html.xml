@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>HTML descriptions</title><link>https://example.com/</link>
+	<item><title>ugly</title><link>https://example.com/1</link>
+		<description><![CDATA[<style>p{color:red}</style><SCRIPT>alert(1)</SCRIPT><font>kept?</font><iframe>frame fallback</iframe><noscript>enable js</noscript><object>obj</object><form>form text</form>
+<p>Para with <b>bold</b> &amp; entity &amp;#39; &amp;nbsp; &amp;quot;</p>
+<!-- comment -->
+a < b > c
+<img src="/rel.png" alt="x">
+unclosed <p>paragraph
+<div><span>nested</span></div>]]></description></item>
+	<item><title>plain text description</title><link>https://example.com/2</link><description>Tom &amp; Jerry &lt;3</description></item>
+	<item><title>entity heavy</title><link>https://example.com/3</link><description>&amp;amp; &amp;lt; &amp;gt; &amp;quot; &amp;#39; &amp;nbsp; &amp;copy;</description></item>
+	<item><title>unknown tags</title><link>https://example.com/4</link><description>&lt;x&gt;unknown&lt;/x&gt; &lt;custom-el attr="1"&gt;custom&lt;/custom-el&gt; &lt;b&gt;bold&lt;/b&gt;</description></item>
+	<item><title>script variants</title><link>https://example.com/5</link><description>&lt;script src="x.js"/&gt;tail &lt;script&gt;a&lt;/script&gt;&lt;script &gt;b&lt;/script &gt; &lt;style type="text/css"&gt;c&lt;/style&gt;</description></item>
+	<item><title>unclosed script</title><link>https://example.com/6</link><description>&lt;script&gt;alert(1) tail</description></item>
+	<item><title>stray closing div</title><link>https://example.com/7</link><description>&lt;/div&gt;tail&lt;div&gt;in div&lt;/div&gt;</description></item>
+	<item><title>empty</title><link>https://example.com/8</link><description></description></item>
+	<item><title>whitespace</title><link>https://example.com/9</link><description>   </description></item>
+	<item><title>multiline</title><link>https://example.com/10</link><description>line1
+line2	tabbed</description></item>
+</channel></rss>

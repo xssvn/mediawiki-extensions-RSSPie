@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Odd URLs</title><link>https://example.com/blog/</link>
+	<item><title>space</title><link>https://example.com/a b</link></item>
+	<item><title>double quote</title><link>https://example.com/a"b</link></item>
+	<item><title>apostrophe</title><link>https://example.com/a'b</link></item>
+	<item><title>brackets</title><link>https://example.com/a[b]c</link></item>
+	<item><title>braces</title><link>https://example.com/a{b}c</link></item>
+	<item><title>pipe</title><link>https://example.com/a|b</link></item>
+	<item><title>backslash</title><link>https://example.com/a\b</link></item>
+	<item><title>caret</title><link>https://example.com/a^b</link></item>
+	<item><title>backtick</title><link>https://example.com/a`b</link></item>
+	<item><title>non ascii</title><link>https://example.com/日本語?q=日本#日本</link></item>
+	<item><title>tilde escape</title><link>https://example.com/%7euser</link></item>
+	<item><title>slash escape lower</title><link>https://example.com/a%2fb</link></item>
+	<item><title>slash escape upper</title><link>https://example.com/a%2Fb</link></item>
+	<item><title>stray percent</title><link>https://example.com/a%b</link></item>
+	<item><title>empty query</title><link>https://example.com/a?</link></item>
+	<item><title>empty fragment</title><link>https://example.com/a#</link></item>
+	<item><title>uppercase</title><link>HTTPS://EXAMPLE.COM/Path</link></item>
+	<item><title>http default port</title><link>http://example.com:80/p</link></item>
+	<item><title>https default port</title><link>https://example.com:443/p</link></item>
+	<item><title>userinfo</title><link>https://user:pw@example.com/p</link></item>
+	<item><title>non numeric port</title><link>https://example.com:port/p</link></item>
+	<item><title>out of range port</title><link>https://example.com:65536/p</link></item>
+	<item><title>scheme relative</title><link>//other.example.com/p</link></item>
+	<item><title>mailto</title><link>mailto:a@example.com</link></item>
+	<item><title>data</title><link>data:text/plain,hi</link></item>
+	<item><title>current dir</title><link>./a/./b</link></item>
+	<item><title>dot segments</title><link>../up/./down/../x</link></item>
+	<item><title>spaces in query and fragment</title><link>https://example.com/a?b=1 2#c d</link></item>
+</channel></rss>

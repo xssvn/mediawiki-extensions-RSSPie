@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>Ordering</title><link>https://example.com/</link>
+	<item><title>middle</title><link>https://example.com/1</link><pubDate>Mon, 01 Dec 2025 12:00:00 +0000</pubDate></item>
+	<item><title>newest</title><link>https://example.com/2</link><pubDate>Tue, 02 Dec 2025 12:00:00 +0000</pubDate></item>
+	<item><title>no date</title><link>https://example.com/3</link></item>
+	<item><title>oldest</title><link>https://example.com/4</link><pubDate>Sun, 30 Nov 2025 12:00:00 +0000</pubDate></item>
+	<item><title>garbage date</title><link>https://example.com/5</link><pubDate>not a date</pubDate></item>
+	<item><title>tie A</title><link>https://example.com/6</link><pubDate>Mon, 01 Dec 2025 12:00:00 +0000</pubDate></item>
+	<item><title>tie B</title><link>https://example.com/7</link><pubDate>Mon, 01 Dec 2025 12:00:00 +0000</pubDate></item>
+	<item><title>tie C</title><link>https://example.com/8</link><pubDate>Mon, 01 Dec 2025 12:00:00 +0000</pubDate></item>
+	<item><title>empty date</title><link>https://example.com/9</link><pubDate></pubDate></item>
+	<item><title>zero date</title><link>https://example.com/10</link><pubDate>Thu, 01 Jan 1970 00:00:00 +0000</pubDate></item>
+	<item><title>dc date</title><link>https://example.com/11</link><dc:date>2025-12-03T12:00:00Z</dc:date></item>
+</channel></rss>

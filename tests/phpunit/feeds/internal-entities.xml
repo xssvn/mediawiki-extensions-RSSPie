@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE feed [
+	<!ENTITY b "<b>bold</b>">
+	<!ENTITY who "World &amp; friends">
+	<!ENTITY nested "&who; &who;">
+	<!ENTITY empty "">
+	<!ENTITY sq 'single quoted'>
+]>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>Internal entities</title>
+	<link rel="alternate" href="https://example.com/"/>
+	<entry>
+		<title>a &b; c &who; &nested; &empty; &sq;</title>
+		<link href="https://example.com/1?x=&who;"/>
+		<author><name>N &who;</name></author>
+		<summary>&nested;</summary>
+	</entry>
+	<entry>
+		<title>second</title>
+		<link href="https://example.com/2"/>
+		<summary type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml">x &b; &who;</div></summary>
+	</entry>
+</feed>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Content module</title><link>https://example.com/</link>
+	<item><title>description wins</title><link>https://example.com/1</link><description>short</description><content:encoded>&lt;p&gt;full&lt;/p&gt;</content:encoded></item>
+	<item><title>content only</title><link>https://example.com/2</link><content:encoded>&lt;p&gt;full &amp;amp; rich&lt;/p&gt;</content:encoded></item>
+	<item><title>empty description falls back</title><link>https://example.com/3</link><description></description><content:encoded>&lt;p&gt;full&lt;/p&gt;</content:encoded></item>
+	<item><title>empty content</title><link>https://example.com/4</link><content:encoded></content:encoded></item>
+</channel></rss>

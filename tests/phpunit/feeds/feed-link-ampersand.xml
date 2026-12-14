@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>Feed link with an ampersand</title>
+	<link rel="alternate" href="https://example.com/blog/?a=1&amp;b=2"/>
+	<entry><title>relative</title><link rel="alternate" href="p"/></entry>
+	<entry><title>absolute</title><link rel="alternate" href="https://example.com/x?c=3&amp;d=4"/></entry>
+</feed>

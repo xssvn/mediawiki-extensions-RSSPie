@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>Base64 content</title>
+	<link rel="alternate" href="https://example.com/"/>
+	<entry><title>octet stream</title><content type="application/octet-stream">aGVsbG8gJiB3b3JsZA==</content><link href="https://example.com/1"/></entry>
+	<entry><title>image png</title><content type="image/png">aGVsbG8gJiB3b3JsZA==</content><link href="https://example.com/2"/></entry>
+	<entry><title>stray characters</title><content type="image/png">aGVsbG8=!!</content><link href="https://example.com/3"/></entry>
+	<entry><title>stray in the middle</title><content type="application/octet-stream">aGVs*bG8=</content><link href="https://example.com/4"/></entry>
+	<entry><title>whitespace</title><content type="application/octet-stream">
+		aGVsbG8g
+		JiB3b3JsZA==
+	</content><link href="https://example.com/5"/></entry>
+	<entry><title>empty</title><content type="image/png"></content><link href="https://example.com/6"/></entry>
+</feed>

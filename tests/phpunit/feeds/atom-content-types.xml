@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>Content types</title>
+	<link rel="alternate" href="https://example.com/"/>
+	<entry><title>text</title><content type="text">c text &amp; x</content><link href="https://example.com/1"/></entry>
+	<entry><title>html</title><content type="html">&lt;u&gt;c html&lt;/u&gt; &amp;amp; x</content><link href="https://example.com/2"/></entry>
+	<entry><title>xhtml</title><content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>c <b>xhtml</b> &amp; x</p></div></content><link href="https://example.com/3"/></entry>
+	<entry><title>text/plain</title><content type="text/plain">c text/plain &amp; x</content><link href="https://example.com/4"/></entry>
+	<entry><title>text/xml</title><content type="text/xml">&lt;a&gt;xml&lt;/a&gt; &amp; x</content><link href="https://example.com/5"/></entry>
+	<entry><title>application/xml</title><content type="application/xml">&lt;a&gt;app xml&lt;/a&gt;</content><link href="https://example.com/6"/></entry>
+	<entry><title>base64</title><content type="application/octet-stream">aGVsbG8gJiB3b3JsZA==</content><link href="https://example.com/7"/></entry>
+	<entry><title>base64 invalid</title><content type="image/png">aGVsbG8=!!</content><link href="https://example.com/8"/></entry>
+	<entry><title>no type</title><content>no type &amp; x</content><link href="https://example.com/9"/></entry>
+	<entry><title>summary wins</title><summary>summary text</summary><content type="html">&lt;p&gt;content&lt;/p&gt;</content><link href="https://example.com/10"/></entry>
+</feed>

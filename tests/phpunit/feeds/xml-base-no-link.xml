@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>No feed link</title>
+	<entry xml:base="sub/"><title>relative entry base is dropped</title><link href="y"/></entry>
+	<entry><title>dot segments from the feed url</title><link href="../up/./down/../x"/></entry>
+	<entry><title>absolute link</title><link href="https://other.example.com/abs"/></entry>
+</feed>

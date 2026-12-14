@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>Only a self link</title>
+	<link rel="self" href="https://feeds.example.net/atom.xml"/>
+	<entry><title>relative</title><link rel="alternate" href="p"/></entry>
+</feed>

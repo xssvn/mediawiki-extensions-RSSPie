@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>Sources</title>
+	<link rel="alternate" href="https://example.com/"/>
+	<author><name>Feed Author</name></author>
+	<entry><title>source author</title><link href="https://example.com/1"/><source><author><name>Source Author</name></author></source></entry>
+	<entry><title>empty source</title><link href="https://example.com/2"/><source><title>Only title</title></source></entry>
+	<entry><title>source without author</title><link href="https://example.com/3"/><source><link href="https://other.example.com/"/></source></entry>
+</feed>

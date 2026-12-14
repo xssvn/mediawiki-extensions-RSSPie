@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>IRI link relations</title>
+	<link rel="http://www.iana.org/assignments/relation/alternate" href="https://iana.example.com/base/"/>
+	<link rel="self" href="https://example.com/self.xml"/>
+	<link rel="http://www.iana.org/assignments/relation/self" href="https://example.com/self2.xml"/>
+	<entry><title>relative against feed base</title><link href="p/q"/></entry>
+	<entry><title>short then long alternate</title><link rel="alternate" href="https://example.com/a1"/><link rel="http://www.iana.org/assignments/relation/alternate" href="https://example.com/a2"/></entry>
+	<entry><title>long then short alternate</title><link rel="http://www.iana.org/assignments/relation/alternate" href="https://example.com/b1"/><link rel="alternate" href="https://example.com/b2"/></entry>
+	<entry><title>duplicate alternates</title><link rel="alternate" href="https://example.com/c1"/><link rel="alternate" href="https://example.com/c1"/><link rel="http://www.iana.org/assignments/relation/alternate" href="https://example.com/c1"/></entry>
+	<entry><title>rel with a space</title><link rel="not a valid" href="https://example.com/d1"/></entry>
+	<entry><title>rel with a space and an alternate</title><link rel="not a valid" href="https://example.com/e1"/><link rel="alternate" href="https://example.com/e2"/></entry>
+	<entry><title>no rel</title><link href="https://example.com/f1"/><link rel="self" href="https://example.com/f2"/></entry>
+	<entry><title>long self only</title><link rel="http://www.iana.org/assignments/relation/self" href="https://example.com/g1"/></entry>
+</feed>

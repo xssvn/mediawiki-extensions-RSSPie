@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>Text escaping</title>
+	<link rel="alternate" href="https://example.com/"/>
+	<entry><title>a &amp; b &quot;c&quot; &lt;3 ' d</title><summary>AT&amp;T &lt;b&gt;bold&lt;/b&gt; &amp;amp; &quot;q&quot;</summary><author><name>A &amp; B &lt;x&gt;</name></author><link href="https://example.com/1?a=1&amp;b=2"/></entry>
+	<entry><title>&amp;#39;e&amp;#39; &amp;nbsp; &amp;copy; &amp;#x1F600;</title><summary>&amp;#39; &amp;nbsp; &amp;copy;</summary><link href="https://example.com/2"/></entry>
+	<entry><title>emoji 😂 cjk 日本語 rtl עברית</title><summary>tab	here
+newline</summary><link href="https://example.com/3"/></entry>
+	<entry><title>  padded title  </title><summary>  padded summary  </summary><link href="https://example.com/4"/></entry>
+	<entry><title>lt &lt; gt &gt; amp &amp; quot &quot; apos &apos;</title><summary>x</summary><link href="https://example.com/5"/></entry>
+	<entry><title>bare &amp; ampersand</title><summary>bare &amp; ampersand</summary><link href="https://example.com/6"/></entry>
+	<entry><title>double &amp;amp; triple &amp;amp;amp;</title><summary>double &amp;amp; triple &amp;amp;amp;</summary><link href="https://example.com/7"/></entry>
+</feed>

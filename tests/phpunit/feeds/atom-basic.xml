@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>Example Atom feed</title>
+	<link rel="alternate" href="https://example.com/"/>
+	<updated>2025-12-01T10:00:00Z</updated>
+	<entry>
+		<title>First &amp; foremost</title>
+		<link rel="alternate" href="https://example.com/1"/>
+		<id>tag:example.com,2025:1</id>
+		<published>2025-12-01T09:00:00Z</published>
+		<updated>2025-12-01T09:30:00Z</updated>
+		<author><name>Alice</name><email>alice@example.com</email><uri>https://example.com/alice</uri></author>
+		<summary>Plain summary text</summary>
+	</entry>
+	<entry>
+		<title>Second</title>
+		<link href="https://example.com/2"/>
+		<id>tag:example.com,2025:2</id>
+		<updated>2025-11-30T09:00:00Z</updated>
+		<summary type="html">&lt;p&gt;HTML &amp;amp; summary&lt;/p&gt;</summary>
+	</entry>
+</feed>

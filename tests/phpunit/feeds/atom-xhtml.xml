@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>XHTML constructs</title>
+	<link rel="alternate" href="https://example.com/"/>
+	<entry>
+		<title type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Title with <em>markup</em> &amp; entities &lt;kept&gt;</p></div></title>
+		<summary type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml">Summary <b>bold</b> &amp;amp; &quot;quotes&quot;</div></summary>
+		<content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><ul><li>one</li><li>two &amp; three</li></ul></div></content>
+		<link href="https://example.com/1"/>
+	</entry>
+	<entry>
+		<title type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><script>alert(1)</script><style>p{}</style>kept</div></title>
+		<summary type="xhtml">text &amp; tail<div xmlns="http://www.w3.org/1999/xhtml">in div</div></summary>
+		<link href="https://example.com/2"/>
+	</entry>
+	<entry>
+		<title type="xhtml">bare text &amp; no div</title>
+		<summary type="xhtml"><span xmlns="http://www.w3.org/1999/xhtml">span only</span></summary>
+		<link href="https://example.com/3"/>
+	</entry>
+</feed>

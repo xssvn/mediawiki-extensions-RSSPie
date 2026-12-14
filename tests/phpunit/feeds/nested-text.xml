@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+	<channel><title>Nested text</title><link>https://example.com/</link>
+		<item><atom:title>a <b>bold</b> c</atom:title><link>https://example.com/1</link></item>
+		<item><title>atom summary</title><atom:summary>x <b>bold</b> z</atom:summary><link>https://example.com/2</link></item>
+		<item><title>atom content</title><atom:content>p <i>italic</i> r</atom:content><link>https://example.com/3</link></item>
+		<item><title>atom author</title><atom:author><atom:name>a <b>bold</b> c</atom:name></atom:author><link>https://example.com/4</link></item>
+		<item><title>rss description</title><description>d <b>bold</b> f</description><link>https://example.com/5</link></item>
+		<item><title>dc description</title><dc:description>g <b>bold</b> i</dc:description><link>https://example.com/6</link></item>
+		<item><title>dc creator</title><dc:creator>j <b>bold</b> l</dc:creator><link>https://example.com/7</link></item>
+	</channel>
+</rss>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed version="0.3" xmlns="http://purl.org/atom/ns#">
+	<title>Atom 0.3</title>
+	<link rel="alternate" type="text/html" href="https://example.com/"/>
+	<entry>
+		<title>issued &amp; created</title>
+		<link rel="alternate" href="https://example.com/1"/>
+		<issued>2025-12-01T10:00:00Z</issued>
+		<created>2025-11-30T10:00:00Z</created>
+		<modified>2025-12-02T10:00:00Z</modified>
+		<author><name>Eve</name></author>
+		<summary type="text/plain">plain &amp; text</summary>
+	</entry>
+	<entry>
+		<title mode="base64" type="text/plain">SGVsbG8gJiB3b3JsZA==</title>
+		<link rel="alternate" href="https://example.com/2"/>
+		<created>2025-12-03T10:00:00Z</created>
+		<summary type="text/html">&lt;b&gt;html&lt;/b&gt; &amp;amp; x</summary>
+	</entry>
+	<entry>
+		<title type="application/xhtml+xml"><div xmlns="http://www.w3.org/1999/xhtml">xhtml &amp; title</div></title>
+		<link rel="alternate" href="https://example.com/3"/>
+		<modified>2025-12-04T10:00:00Z</modified>
+		<content type="text/html">&lt;i&gt;content&lt;/i&gt;</content>
+	</entry>
+	<entry>
+		<title>unknown type</title>
+		<link rel="alternate" href="https://example.com/4"/>
+		<summary type="application/foo">unknown &amp; type</summary>
+	</entry>
+	<entry>
+		<title mode="xml">xml mode &amp; title</title>
+		<link rel="alternate" href="https://example.com/5"/>
+		<summary mode="escaped" type="text/html">&lt;b&gt;escaped&lt;/b&gt;</summary>
+	</entry>
+</feed>

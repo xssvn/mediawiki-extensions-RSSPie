@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>Empty constructs</title>
+	<link rel="alternate" href="https://example.com/"/>
+	<entry><title>empty summary, has content</title><summary></summary><content type="html">&lt;p&gt;content&lt;/p&gt;</content><link href="https://example.com/1"/></entry>
+	<entry><title>whitespace summary</title><summary>   </summary><content>content text</content><link href="https://example.com/2"/></entry>
+	<entry><title>self closing summary</title><summary/><content>content text</content><link href="https://example.com/3"/></entry>
+	<entry><title>empty summary, empty content</title><summary></summary><content></content><link href="https://example.com/4"/></entry>
+	<entry><title>empty summary, no content</title><summary></summary><link href="https://example.com/5"/></entry>
+	<entry><title>no summary, content</title><content type="html">&lt;b&gt;only content&lt;/b&gt;</content><link href="https://example.com/6"/></entry>
+	<entry><title></title><summary></summary><link href="https://example.com/7"/></entry>
+	<entry><link href="https://example.com/8"/></entry>
+	<entry><title>empty content after empty summary</title><summary> </summary><content type="html"> </content><link href="https://example.com/9"/></entry>
+</feed>

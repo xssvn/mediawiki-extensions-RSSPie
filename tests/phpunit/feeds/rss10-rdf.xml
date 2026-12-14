@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+	<channel rdf:about="https://example.com/"><title>RDF</title><link>https://example.com/</link><description>RDF channel</description></channel>
+	<item rdf:about="https://example.com/r1">
+		<title>RDF &amp; item</title>
+		<link>/r1</link>
+		<description>RDF &lt;b&gt;description&lt;/b&gt;</description>
+		<dc:date>2025-12-01T10:00:00+00:00</dc:date>
+		<dc:creator>Carol &amp; RDF</dc:creator>
+	</item>
+	<item rdf:about="https://example.com/r2">
+		<title>Plain RDF item</title>
+		<link>https://example.com/r2</link>
+		<content:encoded>&lt;p&gt;encoded&lt;/p&gt;</content:encoded>
+	</item>
+</rdf:RDF>

@@ -1,0 +1,3205 @@
+{
+    "atom-basic.xml": [
+        {
+            "title": "First &amp; foremost",
+            "description": "Plain summary text",
+            "author": "Alice",
+            "link": "https://example.com/1",
+            "ts": 1764579600
+        },
+        {
+            "title": "Second",
+            "description": "HTML &amp; summary",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": 1764493200
+        }
+    ],
+    "atom-construct-types.xml": [
+        {
+            "title": "t text &amp; x",
+            "description": "s text &amp; x",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": null
+        },
+        {
+            "title": "t html &amp; x",
+            "description": "s html &amp; x",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": null
+        },
+        {
+            "title": "t xhtml &amp; x",
+            "description": "s xhtml &amp; x",
+            "author": "",
+            "link": "https://example.com/3",
+            "ts": null
+        },
+        {
+            "title": "t text/plain & x",
+            "description": "s text/plain & x",
+            "author": "",
+            "link": "https://example.com/4",
+            "ts": null
+        },
+        {
+            "title": "t unknown & x",
+            "description": "s unknown & x",
+            "author": "",
+            "link": "https://example.com/5",
+            "ts": null
+        },
+        {
+            "title": "no type &amp; x",
+            "description": "no type &amp; x",
+            "author": "",
+            "link": "https://example.com/6",
+            "ts": null
+        },
+        {
+            "title": "upper type &amp; x",
+            "description": "spaced type &amp; x",
+            "author": "",
+            "link": "https://example.com/7",
+            "ts": null
+        },
+        {
+            "title": "empty type & x",
+            "description": "empty type & x",
+            "author": "",
+            "link": "https://example.com/8",
+            "ts": null
+        }
+    ],
+    "atom-content-types.xml": [
+        {
+            "title": "text",
+            "description": "c text &amp; x",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": null
+        },
+        {
+            "title": "html",
+            "description": "c html &amp; x",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": null
+        },
+        {
+            "title": "xhtml",
+            "description": "c xhtml &amp; x",
+            "author": "",
+            "link": "https://example.com/3",
+            "ts": null
+        },
+        {
+            "title": "text/plain",
+            "description": "c text/plain & x",
+            "author": "",
+            "link": "https://example.com/4",
+            "ts": null
+        },
+        {
+            "title": "text/xml",
+            "description": "xml & x",
+            "author": "",
+            "link": "https://example.com/5",
+            "ts": null
+        },
+        {
+            "title": "application/xml",
+            "description": "app xml",
+            "author": "",
+            "link": "https://example.com/6",
+            "ts": null
+        },
+        {
+            "title": "base64",
+            "description": "hello & world",
+            "author": "",
+            "link": "https://example.com/7",
+            "ts": null
+        },
+        {
+            "title": "base64 invalid",
+            "description": "hello",
+            "author": "",
+            "link": "https://example.com/8",
+            "ts": null
+        },
+        {
+            "title": "no type",
+            "description": "no type &amp; x",
+            "author": "",
+            "link": "https://example.com/9",
+            "ts": null
+        },
+        {
+            "title": "summary wins",
+            "description": "summary text",
+            "author": "",
+            "link": "https://example.com/10",
+            "ts": null
+        }
+    ],
+    "atom-empty-constructs.xml": [
+        {
+            "title": "empty summary, has content",
+            "description": "content",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": null
+        },
+        {
+            "title": "whitespace summary",
+            "description": "content text",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": null
+        },
+        {
+            "title": "self closing summary",
+            "description": "content text",
+            "author": "",
+            "link": "https://example.com/3",
+            "ts": null
+        },
+        {
+            "title": "empty summary, empty content",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/4",
+            "ts": null
+        },
+        {
+            "title": "empty summary, no content",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/5",
+            "ts": null
+        },
+        {
+            "title": "no summary, content",
+            "description": "only content",
+            "author": "",
+            "link": "https://example.com/6",
+            "ts": null
+        },
+        {
+            "title": "",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/7",
+            "ts": null
+        },
+        {
+            "title": "",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/8",
+            "ts": null
+        },
+        {
+            "title": "empty content after empty summary",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/9",
+            "ts": null
+        }
+    ],
+    "atom-xhtml.xml": [
+        {
+            "title": "Title with markup &amp; entities &lt;kept&gt;",
+            "description": "Summary bold &amp;amp; \"quotes\"",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": null
+        },
+        {
+            "title": "kept",
+            "description": "text &amp; tail",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": null
+        },
+        {
+            "title": "bare text &amp; no div",
+            "description": "span only",
+            "author": "",
+            "link": "https://example.com/3",
+            "ts": null
+        }
+    ],
+    "atom-links.xml": [
+        {
+            "title": "alternate",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a",
+            "ts": null
+        },
+        {
+            "title": "no rel",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/b",
+            "ts": null
+        },
+        {
+            "title": "self only",
+            "description": "",
+            "author": "",
+            "link": null,
+            "ts": null
+        },
+        {
+            "title": "enclosure only",
+            "description": "",
+            "author": "",
+            "link": null,
+            "ts": null
+        },
+        {
+            "title": "two alternates",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/e1",
+            "ts": null
+        },
+        {
+            "title": "duplicate alternates",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/f",
+            "ts": null
+        },
+        {
+            "title": "relative root",
+            "description": "",
+            "author": "",
+            "link": "https://base.example.com/r",
+            "ts": null
+        },
+        {
+            "title": "relative path",
+            "description": "",
+            "author": "",
+            "link": "https://base.example.com/root/p/q",
+            "ts": null
+        },
+        {
+            "title": "dot segments",
+            "description": "",
+            "author": "",
+            "link": "https://base.example.com/up/x",
+            "ts": null
+        },
+        {
+            "title": "query only",
+            "description": "",
+            "author": "",
+            "link": "https://base.example.com/root/?q=1",
+            "ts": null
+        },
+        {
+            "title": "fragment only",
+            "description": "",
+            "author": "",
+            "link": "https://base.example.com/root/#frag",
+            "ts": null
+        },
+        {
+            "title": "empty href",
+            "description": "",
+            "author": "",
+            "link": "https://base.example.com/root/",
+            "ts": null
+        },
+        {
+            "title": "ampersand",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/x?a=1&amp;b=2",
+            "ts": null
+        },
+        {
+            "title": "uppercase",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/Path",
+            "ts": null
+        },
+        {
+            "title": "default port",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/p",
+            "ts": null
+        },
+        {
+            "title": "space in path",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a%20b",
+            "ts": null
+        },
+        {
+            "title": "unicode path",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/%E6%97%A5%E6%9C%AC%E8%AA%9E",
+            "ts": null
+        },
+        {
+            "title": "scheme relative",
+            "description": "",
+            "author": "",
+            "link": "https://other.example.com/p",
+            "ts": null
+        },
+        {
+            "title": "mailto",
+            "description": "",
+            "author": "",
+            "link": "mailto:a@example.com",
+            "ts": null
+        },
+        {
+            "title": "entry xml base",
+            "description": "",
+            "author": "",
+            "link": "https://entry.example.com/rel",
+            "ts": null
+        },
+        {
+            "title": "link xml base",
+            "description": "",
+            "author": "",
+            "link": "https://link.example.com/dir/rel2",
+            "ts": null
+        },
+        {
+            "title": "relative xml base",
+            "description": "",
+            "author": "",
+            "link": "https://base.example.com/root/sub/rel3",
+            "ts": null
+        },
+        {
+            "title": "unresolvable xml base",
+            "description": "",
+            "author": "",
+            "link": "http://%5Bbad/rel4",
+            "ts": null
+        },
+        {
+            "title": "no link",
+            "description": "",
+            "author": "",
+            "link": null,
+            "ts": null
+        },
+        {
+            "title": "link without href",
+            "description": "",
+            "author": "",
+            "link": null,
+            "ts": null
+        },
+        {
+            "title": "percent escapes",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/~user/%2Fa%20b",
+            "ts": null
+        },
+        {
+            "title": "no scheme",
+            "description": "",
+            "author": "",
+            "link": "https://base.example.com/root/example.com/noscheme",
+            "ts": null
+        }
+    ],
+    "atom-links-relative.xml": [
+        {
+            "title": "relative root",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/r",
+            "ts": null
+        },
+        {
+            "title": "relative path",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/blog/p/q",
+            "ts": null
+        },
+        {
+            "title": "dot segments",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/up/x",
+            "ts": null
+        },
+        {
+            "title": "query only",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/blog/?q=1",
+            "ts": null
+        },
+        {
+            "title": "fragment only",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/blog/#frag",
+            "ts": null
+        },
+        {
+            "title": "empty href",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/blog/",
+            "ts": null
+        }
+    ],
+    "no-feed-link.xml": [
+        {
+            "title": "relative root",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/r",
+            "ts": null
+        },
+        {
+            "title": "relative path",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/p/q",
+            "ts": null
+        },
+        {
+            "title": "empty href",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/feed.xml",
+            "ts": null
+        },
+        {
+            "title": "absolute",
+            "description": "",
+            "author": "",
+            "link": "https://other.example.com/x",
+            "ts": null
+        }
+    ],
+    "feed-link-ampersand.xml": [
+        {
+            "title": "relative",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/blog/p",
+            "ts": null
+        },
+        {
+            "title": "absolute",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/x?c=3&amp;d=4",
+            "ts": null
+        }
+    ],
+    "feed-self-link.xml": [
+        {
+            "title": "relative",
+            "description": "",
+            "author": "",
+            "link": "https://feeds.example.net/p",
+            "ts": null
+        }
+    ],
+    "atom-authors.xml": [
+        {
+            "title": "entry author",
+            "description": "",
+            "author": "Entry Author &amp; Co",
+            "link": "https://example.com/1",
+            "ts": null
+        },
+        {
+            "title": "entry author no name",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": null
+        },
+        {
+            "title": "no entry author",
+            "description": "",
+            "author": "Feed Author",
+            "link": "https://example.com/3",
+            "ts": null
+        },
+        {
+            "title": "two entry authors",
+            "description": "",
+            "author": "First",
+            "link": "https://example.com/4",
+            "ts": null
+        },
+        {
+            "title": "dc creator",
+            "description": "",
+            "author": "DC &amp; Creator",
+            "link": "https://example.com/5",
+            "ts": null
+        },
+        {
+            "title": "itunes author",
+            "description": "",
+            "author": "Itunes Author",
+            "link": "https://example.com/6",
+            "ts": null
+        },
+        {
+            "title": "atom author and dc",
+            "description": "",
+            "author": "Atom First",
+            "link": "https://example.com/7",
+            "ts": null
+        },
+        {
+            "title": "author name with markup",
+            "description": "",
+            "author": "A &lt;b&gt;B&lt;/b&gt; C",
+            "link": "https://example.com/8",
+            "ts": null
+        },
+        {
+            "title": "empty author name",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/9",
+            "ts": null
+        }
+    ],
+    "atom-source.xml": [
+        {
+            "title": "source author",
+            "description": "",
+            "author": "Source Author",
+            "link": "https://example.com/1",
+            "ts": null
+        },
+        {
+            "title": "empty source",
+            "description": "",
+            "author": "Feed Author",
+            "link": "https://example.com/2",
+            "ts": null
+        },
+        {
+            "title": "source without author",
+            "description": "",
+            "author": "Feed Author",
+            "link": "https://example.com/3",
+            "ts": null
+        }
+    ],
+    "atom03.xml": [
+        {
+            "title": "unknown type",
+            "description": "unknown & type",
+            "author": "",
+            "link": "https://example.com/4",
+            "ts": null
+        },
+        {
+            "title": "xml mode &amp;amp; title",
+            "description": "escaped",
+            "author": "",
+            "link": "https://example.com/5",
+            "ts": null
+        },
+        {
+            "title": "",
+            "description": "content",
+            "author": "",
+            "link": "https://example.com/3",
+            "ts": 1764842400
+        },
+        {
+            "title": "Hello &amp; world",
+            "description": "html &amp; x",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": 1764756000
+        },
+        {
+            "title": "issued &amp; created",
+            "description": "plain &amp; text",
+            "author": "Eve",
+            "link": "https://example.com/1",
+            "ts": 1764583200
+        }
+    ],
+    "atom-no-entries.xml": [],
+    "atom-wrong-namespace.xml": {
+        "error": true
+    },
+    "rss20-basic.xml": [
+        {
+            "title": "First &amp; item",
+            "description": "HTML description",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": 1764583200
+        },
+        {
+            "title": "Second",
+            "description": "Plain description",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": 1764496800
+        }
+    ],
+    "rss20-titles.xml": [
+        {
+            "title": "AT&amp;T",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": null
+        },
+        {
+            "title": "Tom &amp; Jerry",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": null
+        },
+        {
+            "title": "Double &amp;amp; encoded",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/3",
+            "ts": null
+        },
+        {
+            "title": "&lt;b&gt;bold&lt;/b&gt; title",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/4",
+            "ts": null
+        },
+        {
+            "title": "a &lt; b",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/5",
+            "ts": null
+        },
+        {
+            "title": "Quotes \"q\" and 'single'",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/6",
+            "ts": null
+        },
+        {
+            "title": "CDATA &lt;i&gt;title&lt;/i&gt; &amp; more",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/7",
+            "ts": null
+        },
+        {
+            "title": "padded",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/8",
+            "ts": null
+        },
+        {
+            "title": "",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/9",
+            "ts": null
+        },
+        {
+            "title": "",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/10",
+            "ts": null
+        }
+    ],
+    "rss20-description-html.xml": [
+        {
+            "title": "ugly",
+            "description": "kept?frame fallbackenable jsobjform text\nPara with bold &amp; entity &amp;#39; &amp;nbsp; &amp;quot;\n\na &lt; b &gt; c\n\nunclosed paragraph\nnested",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": null
+        },
+        {
+            "title": "plain text description",
+            "description": "Tom &amp; Jerry &lt;3",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": null
+        },
+        {
+            "title": "entity heavy",
+            "description": "&amp; &lt; &gt; \" '   ©",
+            "author": "",
+            "link": "https://example.com/3",
+            "ts": null
+        },
+        {
+            "title": "unknown tags",
+            "description": "unknown custom bold",
+            "author": "",
+            "link": "https://example.com/4",
+            "ts": null
+        },
+        {
+            "title": "script variants",
+            "description": "tail",
+            "author": "",
+            "link": "https://example.com/5",
+            "ts": null
+        },
+        {
+            "title": "unclosed script",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/6",
+            "ts": null
+        },
+        {
+            "title": "stray closing div",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/7",
+            "ts": null
+        },
+        {
+            "title": "empty",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/8",
+            "ts": null
+        },
+        {
+            "title": "whitespace",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/9",
+            "ts": null
+        },
+        {
+            "title": "multiline",
+            "description": "line1\nline2\ttabbed",
+            "author": "",
+            "link": "https://example.com/10",
+            "ts": null
+        }
+    ],
+    "rss20-authors.xml": [
+        {
+            "title": "rss author only",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": null
+        },
+        {
+            "title": "dc creator only",
+            "description": "",
+            "author": "Bob &amp; Co",
+            "link": "https://example.com/2",
+            "ts": null
+        },
+        {
+            "title": "both",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/3",
+            "ts": null
+        },
+        {
+            "title": "atom author",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/4",
+            "ts": null
+        },
+        {
+            "title": "plain author",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/5",
+            "ts": null
+        },
+        {
+            "title": "itunes author",
+            "description": "",
+            "author": "Itunes &amp; Author",
+            "link": "https://example.com/6",
+            "ts": null
+        },
+        {
+            "title": "dc 1.0 creator",
+            "description": "",
+            "author": "Old DC",
+            "link": "https://example.com/7",
+            "ts": null
+        },
+        {
+            "title": "two dc creators",
+            "description": "",
+            "author": "First DC",
+            "link": "https://example.com/8",
+            "ts": null
+        },
+        {
+            "title": "no author",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/9",
+            "ts": null
+        }
+    ],
+    "rss20-guid-links.xml": [
+        {
+            "title": "relative root",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a/b",
+            "ts": null
+        },
+        {
+            "title": "relative path",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/blog/c/d",
+            "ts": null
+        },
+        {
+            "title": "ampersand",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/x?a=1&amp;b=2",
+            "ts": null
+        },
+        {
+            "title": "guid permalink",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/guid",
+            "ts": null
+        },
+        {
+            "title": "guid not permalink",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/5",
+            "ts": null
+        },
+        {
+            "title": "guid no attribute",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/guid3",
+            "ts": null
+        },
+        {
+            "title": "guid uppercase true",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/guid4",
+            "ts": null
+        },
+        {
+            "title": "guid spaced true",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/guid5",
+            "ts": null
+        },
+        {
+            "title": "atom alternate beats link",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/atom-link",
+            "ts": null
+        },
+        {
+            "title": "atom self only",
+            "description": "",
+            "author": "",
+            "link": null,
+            "ts": null
+        },
+        {
+            "title": "no link",
+            "description": "",
+            "author": "",
+            "link": null,
+            "ts": null
+        },
+        {
+            "title": "empty link",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/blog/",
+            "ts": null
+        },
+        {
+            "title": "two links",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/first",
+            "ts": null
+        }
+    ],
+    "rss20-content-encoded.xml": [
+        {
+            "title": "description wins",
+            "description": "short",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": null
+        },
+        {
+            "title": "content only",
+            "description": "full &amp; rich",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": null
+        },
+        {
+            "title": "empty description falls back",
+            "description": "full",
+            "author": "",
+            "link": "https://example.com/3",
+            "ts": null
+        },
+        {
+            "title": "empty content",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/4",
+            "ts": null
+        }
+    ],
+    "rss20-dc.xml": [
+        {
+            "title": "dc 1.0",
+            "description": "Old DC description",
+            "author": "",
+            "link": "https://example.com/3",
+            "ts": null
+        },
+        {
+            "title": "rss title",
+            "description": "rss description",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": 1764583200
+        },
+        {
+            "title": "DC title &amp; more",
+            "description": "DC &lt;b&gt;description&lt;/b&gt;",
+            "author": "DC Creator",
+            "link": "https://example.com/1",
+            "ts": 1764583200
+        }
+    ],
+    "rss20-itunes.xml": [
+        {
+            "title": "summary",
+            "description": "itunes summary",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": null
+        },
+        {
+            "title": "subtitle",
+            "description": "itunes subtitle &amp; more",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": null
+        },
+        {
+            "title": "summary beats subtitle",
+            "description": "summary",
+            "author": "",
+            "link": "https://example.com/3",
+            "ts": null
+        },
+        {
+            "title": "empty summary falls to subtitle",
+            "description": "subtitle",
+            "author": "",
+            "link": "https://example.com/4",
+            "ts": null
+        }
+    ],
+    "rss20-no-channel.xml": [],
+    "rss10-rdf.xml": [
+        {
+            "title": "Plain RDF item",
+            "description": "encoded",
+            "author": "",
+            "link": "https://example.com/r2",
+            "ts": null
+        },
+        {
+            "title": "RDF &amp; item",
+            "description": "RDF description",
+            "author": "Carol &amp; RDF",
+            "link": "https://example.com/r1",
+            "ts": 1764583200
+        }
+    ],
+    "rss090.xml": {
+        "error": true
+    },
+    "dates-formats.xml": [
+        {
+            "title": "d34",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d34",
+            "ts": null
+        },
+        {
+            "title": "d61",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d61",
+            "ts": null
+        },
+        {
+            "title": "d84",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d84",
+            "ts": null
+        },
+        {
+            "title": "d83",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d83",
+            "ts": 253402300799
+        },
+        {
+            "title": "d32",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d32",
+            "ts": 1771057800
+        },
+        {
+            "title": "d60",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d60",
+            "ts": 1767261600
+        },
+        {
+            "title": "d39",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d39",
+            "ts": 1767225600
+        },
+        {
+            "title": "d41",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d41",
+            "ts": 1767225600
+        },
+        {
+            "title": "d38",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d38",
+            "ts": 1767225600
+        },
+        {
+            "title": "d42",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d42",
+            "ts": 1767225600
+        },
+        {
+            "title": "d40",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d40",
+            "ts": 1767225600
+        },
+        {
+            "title": "d36",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d36",
+            "ts": 1765875600
+        },
+        {
+            "title": "d35",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d35",
+            "ts": 1765846800
+        },
+        {
+            "title": "d15",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d15",
+            "ts": 1765701000
+        },
+        {
+            "title": "d14",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d14",
+            "ts": 1765607400
+        },
+        {
+            "title": "d13",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d13",
+            "ts": 1765528200
+        },
+        {
+            "title": "d12",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d12",
+            "ts": 1765441801
+        },
+        {
+            "title": "d11",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d11",
+            "ts": 1765355400
+        },
+        {
+            "title": "d10",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d10",
+            "ts": 1765269000
+        },
+        {
+            "title": "d7",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d7",
+            "ts": 1765152000
+        },
+        {
+            "title": "d6",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d6",
+            "ts": 1765096200
+        },
+        {
+            "title": "d5",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d5",
+            "ts": 1765009800
+        },
+        {
+            "title": "d78",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d78",
+            "ts": 1764979200
+        },
+        {
+            "title": "d79",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d79",
+            "ts": 1764979200
+        },
+        {
+            "title": "d45",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d45",
+            "ts": 1764923700
+        },
+        {
+            "title": "d76",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d76",
+            "ts": 1764923401
+        },
+        {
+            "title": "d75",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d75",
+            "ts": 1764923401
+        },
+        {
+            "title": "d77",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d77",
+            "ts": 1764923400
+        },
+        {
+            "title": "d48",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d48",
+            "ts": 1764923400
+        },
+        {
+            "title": "d47",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d47",
+            "ts": 1764923400
+        },
+        {
+            "title": "d44",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d44",
+            "ts": 1764923400
+        },
+        {
+            "title": "d57",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d57",
+            "ts": 1764923400
+        },
+        {
+            "title": "d59",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d59",
+            "ts": 1764918000
+        },
+        {
+            "title": "d43",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d43",
+            "ts": 1764916200
+        },
+        {
+            "title": "d4",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d4",
+            "ts": 1764916200
+        },
+        {
+            "title": "d46",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d46",
+            "ts": 1764903600
+        },
+        {
+            "title": "d58",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d58",
+            "ts": 1764892800
+        },
+        {
+            "title": "d3",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d3",
+            "ts": 1764837000
+        },
+        {
+            "title": "d2",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d2",
+            "ts": 1764768600
+        },
+        {
+            "title": "d1",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d1",
+            "ts": 1764664200
+        },
+        {
+            "title": "d62",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d62",
+            "ts": 1764633600
+        },
+        {
+            "title": "d49",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d49",
+            "ts": 1764583200
+        },
+        {
+            "title": "d31",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d31",
+            "ts": 1764583200
+        },
+        {
+            "title": "d28",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d28",
+            "ts": 1764583200
+        },
+        {
+            "title": "d27",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d27",
+            "ts": 1764583200
+        },
+        {
+            "title": "d26",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d26",
+            "ts": 1764583200
+        },
+        {
+            "title": "d30",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d30",
+            "ts": 1764583200
+        },
+        {
+            "title": "d22",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d22",
+            "ts": 1764583200
+        },
+        {
+            "title": "d29",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d29",
+            "ts": 1764583200
+        },
+        {
+            "title": "d0",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d0",
+            "ts": 1764583200
+        },
+        {
+            "title": "d88",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d88",
+            "ts": 1764583200
+        },
+        {
+            "title": "d73",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d73",
+            "ts": 1764583200
+        },
+        {
+            "title": "d86",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d86",
+            "ts": 1764583200
+        },
+        {
+            "title": "d64",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d64",
+            "ts": 1764583200
+        },
+        {
+            "title": "d74",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d74",
+            "ts": 1764583200
+        },
+        {
+            "title": "d87",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d87",
+            "ts": 1764583200
+        },
+        {
+            "title": "d89",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d89",
+            "ts": 1764583200
+        },
+        {
+            "title": "d90",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d90",
+            "ts": 1764583200
+        },
+        {
+            "title": "d91",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d91",
+            "ts": 1764583200
+        },
+        {
+            "title": "d92",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d92",
+            "ts": 1764583200
+        },
+        {
+            "title": "d8",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d8",
+            "ts": 1764547200
+        },
+        {
+            "title": "d93",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d93",
+            "ts": 1764547200
+        },
+        {
+            "title": "d63",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d63",
+            "ts": 1764496800
+        },
+        {
+            "title": "d33",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d33",
+            "ts": 1740904200
+        },
+        {
+            "title": "d80",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d80",
+            "ts": 1740787200
+        },
+        {
+            "title": "d9",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d9",
+            "ts": 1735689600
+        },
+        {
+            "title": "d81",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d81",
+            "ts": 1709164800
+        },
+        {
+            "title": "d37",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d37",
+            "ts": 1609459199
+        },
+        {
+            "title": "d50",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d50",
+            "ts": 1538251200
+        },
+        {
+            "title": "d51",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d51",
+            "ts": 1538251200
+        },
+        {
+            "title": "d16",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d16",
+            "ts": 1538240400
+        },
+        {
+            "title": "d71",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d71",
+            "ts": 1538240400
+        },
+        {
+            "title": "d17",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d17",
+            "ts": 1538236800
+        },
+        {
+            "title": "d69",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d69",
+            "ts": 1538222401
+        },
+        {
+            "title": "d19",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d19",
+            "ts": 1538222400
+        },
+        {
+            "title": "d20",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d20",
+            "ts": 1538222400
+        },
+        {
+            "title": "d18",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d18",
+            "ts": 1538222400
+        },
+        {
+            "title": "d96",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d96",
+            "ts": 1538222400
+        },
+        {
+            "title": "d94",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d94",
+            "ts": 1538222400
+        },
+        {
+            "title": "d55",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d55",
+            "ts": 1538222400
+        },
+        {
+            "title": "d53",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d53",
+            "ts": 1538222400
+        },
+        {
+            "title": "d52",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d52",
+            "ts": 1538222400
+        },
+        {
+            "title": "d70",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d70",
+            "ts": 1538222400
+        },
+        {
+            "title": "d95",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d95",
+            "ts": 1538222400
+        },
+        {
+            "title": "d66",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d66",
+            "ts": 1538222400
+        },
+        {
+            "title": "d67",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d67",
+            "ts": 1538222400
+        },
+        {
+            "title": "d54",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d54",
+            "ts": 1538222400
+        },
+        {
+            "title": "d56",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d56",
+            "ts": 1538218800
+        },
+        {
+            "title": "d68",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d68",
+            "ts": 1538202601
+        },
+        {
+            "title": "d72",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d72",
+            "ts": 1538202600
+        },
+        {
+            "title": "d21",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d21",
+            "ts": 1538202600
+        },
+        {
+            "title": "d65",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d65",
+            "ts": 1538202600
+        },
+        {
+            "title": "d82",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d82",
+            "ts": 946684800
+        },
+        {
+            "title": "d25",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d25",
+            "ts": 944042400
+        },
+        {
+            "title": "d24",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d24",
+            "ts": 28893600
+        },
+        {
+            "title": "d85",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d85",
+            "ts": -1
+        },
+        {
+            "title": "d23",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d23",
+            "ts": -2642400
+        }
+    ],
+    "dates-ordering.xml": [
+        {
+            "title": "no date",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/3",
+            "ts": null
+        },
+        {
+            "title": "garbage date",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/5",
+            "ts": null
+        },
+        {
+            "title": "empty date",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/9",
+            "ts": null
+        },
+        {
+            "title": "zero date",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/10",
+            "ts": null
+        },
+        {
+            "title": "dc date",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/11",
+            "ts": 1764763200
+        },
+        {
+            "title": "newest",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": 1764676800
+        },
+        {
+            "title": "tie C",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/8",
+            "ts": 1764590400
+        },
+        {
+            "title": "tie B",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/7",
+            "ts": 1764590400
+        },
+        {
+            "title": "tie A",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/6",
+            "ts": 1764590400
+        },
+        {
+            "title": "middle",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": 1764590400
+        },
+        {
+            "title": "oldest",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/4",
+            "ts": 1764504000
+        }
+    ],
+    "text-escaping.xml": [
+        {
+            "title": "a &amp; b &quot;c&quot; &lt;3 ' d",
+            "description": "AT&amp;T &lt;b&gt;bold&lt;/b&gt; &amp;amp; &quot;q&quot;",
+            "author": "A &amp; B &lt;x&gt;",
+            "link": "https://example.com/1?a=1&amp;b=2",
+            "ts": null
+        },
+        {
+            "title": "&amp;#39;e&amp;#39; &amp;nbsp; &amp;copy; &amp;#x1F600;",
+            "description": "&amp;#39; &amp;nbsp; &amp;copy;",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": null
+        },
+        {
+            "title": "emoji 😂 cjk 日本語 rtl עברית",
+            "description": "tab\there\nnewline",
+            "author": "",
+            "link": "https://example.com/3",
+            "ts": null
+        },
+        {
+            "title": "padded title",
+            "description": "padded summary",
+            "author": "",
+            "link": "https://example.com/4",
+            "ts": null
+        },
+        {
+            "title": "lt &lt; gt &gt; amp &amp; quot &quot; apos '",
+            "description": "x",
+            "author": "",
+            "link": "https://example.com/5",
+            "ts": null
+        },
+        {
+            "title": "bare &amp; ampersand",
+            "description": "bare &amp; ampersand",
+            "author": "",
+            "link": "https://example.com/6",
+            "ts": null
+        },
+        {
+            "title": "double &amp;amp; triple &amp;amp;amp;",
+            "description": "double &amp;amp; triple &amp;amp;amp;",
+            "author": "",
+            "link": "https://example.com/7",
+            "ts": null
+        }
+    ],
+    "html-escaping.xml": [
+        {
+            "title": "B&amp;W \"q\" 's'",
+            "description": "sum &amp; &lt;kept&gt;  ",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": null
+        },
+        {
+            "title": "bare &amp; ampersand &lt; and &gt; in text",
+            "description": "bare &amp; ampersand &lt; and &gt; in text",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": null
+        },
+        {
+            "title": "unknown bold tail",
+            "description": "text",
+            "author": "",
+            "link": "https://example.com/3",
+            "ts": null
+        },
+        {
+            "title": "link",
+            "description": "onetwo",
+            "author": "",
+            "link": "https://example.com/4",
+            "ts": null
+        },
+        {
+            "title": "kept",
+            "description": "kept",
+            "author": "",
+            "link": "https://example.com/5",
+            "ts": null
+        },
+        {
+            "title": "after",
+            "description": "beforeafter",
+            "author": "",
+            "link": "https://example.com/6",
+            "ts": null
+        },
+        {
+            "title": "nested &amp; deep",
+            "description": "unclosed paragraph",
+            "author": "",
+            "link": "https://example.com/7",
+            "ts": null
+        },
+        {
+            "title": "padded",
+            "description": "multiline",
+            "author": "",
+            "link": "https://example.com/8",
+            "ts": null
+        }
+    ],
+    "encoding-latin1.xml": [
+        {
+            "title": "Café &amp; bar",
+            "description": "Café description",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": 1764583200
+        }
+    ],
+    "encoding-misdeclared.xml": [
+        {
+            "title": "CafÃ©",
+            "description": "x",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": null
+        }
+    ],
+    "bom.xml": [
+        {
+            "title": "bom &amp; title",
+            "description": "x",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": null
+        }
+    ],
+    "no-declaration.xml": [
+        {
+            "title": "Café",
+            "description": "x",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": null
+        }
+    ],
+    "leading-whitespace.xml": {
+        "error": true
+    },
+    "malformed.xml": {
+        "error": true
+    },
+    "not-a-feed.xml": {
+        "error": true
+    },
+    "html-page.xml": {
+        "error": true
+    },
+    "empty.xml": {
+        "error": true
+    },
+    "json.xml": {
+        "error": true
+    },
+    "truncated.xml": {
+        "error": true
+    },
+    "items-without-links.xml": [
+        {
+            "title": "no link",
+            "description": "first",
+            "author": "",
+            "link": null,
+            "ts": 1764583200
+        },
+        {
+            "title": "also no link",
+            "description": "second",
+            "author": "",
+            "link": null,
+            "ts": 1764496800
+        }
+    ],
+    "xhtml-constructs.xml": [
+        {
+            "title": "Lead boldafter  tailspanend",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": null
+        },
+        {
+            "title": "nested list summary",
+            "description": "Para em &amp; moreonetwo",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": null
+        },
+        {
+            "title": "foreign child content",
+            "description": "text foreign after&lt;cd&gt;",
+            "author": "",
+            "link": "https://example.com/3",
+            "ts": null
+        },
+        {
+            "title": "plain child inside a title",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/4",
+            "ts": null
+        },
+        {
+            "title": "xhtml child tail",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/5",
+            "ts": null
+        },
+        {
+            "title": "atom 0.3 mode xml",
+            "description": "&lt;div&gt;x &lt;b&gt;y&lt;/b&gt;&lt;br&gt;&lt;/div&gt;",
+            "author": "",
+            "link": "https://example.com/6",
+            "ts": null
+        }
+    ],
+    "nested-text.xml": [
+        {
+            "title": "a  c",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": null
+        },
+        {
+            "title": "atom summary",
+            "description": "x  z",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": null
+        },
+        {
+            "title": "atom content",
+            "description": "p  r",
+            "author": "",
+            "link": "https://example.com/3",
+            "ts": null
+        },
+        {
+            "title": "atom author",
+            "description": "",
+            "author": "a  c",
+            "link": "https://example.com/4",
+            "ts": null
+        },
+        {
+            "title": "rss description",
+            "description": "d  f",
+            "author": "",
+            "link": "https://example.com/5",
+            "ts": null
+        },
+        {
+            "title": "dc description",
+            "description": "g  i",
+            "author": "",
+            "link": "https://example.com/6",
+            "ts": null
+        },
+        {
+            "title": "dc creator",
+            "description": "",
+            "author": "j  l",
+            "link": "https://example.com/7",
+            "ts": null
+        }
+    ],
+    "iri-rels.xml": [
+        {
+            "title": "relative against feed base",
+            "description": "",
+            "author": "",
+            "link": "https://iana.example.com/base/p/q",
+            "ts": null
+        },
+        {
+            "title": "short then long alternate",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a1",
+            "ts": null
+        },
+        {
+            "title": "long then short alternate",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/b1",
+            "ts": null
+        },
+        {
+            "title": "duplicate alternates",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/c1",
+            "ts": null
+        },
+        {
+            "title": "rel with a space",
+            "description": "",
+            "author": "",
+            "link": null,
+            "ts": null
+        },
+        {
+            "title": "rel with a space and an alternate",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/e2",
+            "ts": null
+        },
+        {
+            "title": "no rel",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/f1",
+            "ts": null
+        },
+        {
+            "title": "long self only",
+            "description": "",
+            "author": "",
+            "link": null,
+            "ts": null
+        }
+    ],
+    "ipv6-hosts.xml": [
+        {
+            "title": "loopback",
+            "description": "",
+            "author": "",
+            "link": "https://[::1]/x",
+            "ts": null
+        },
+        {
+            "title": "expanded",
+            "description": "",
+            "author": "",
+            "link": "https://[2001:0db8::1]/x",
+            "ts": null
+        },
+        {
+            "title": "compressed upper",
+            "description": "",
+            "author": "",
+            "link": "https://[2001:DB8::1]/x",
+            "ts": null
+        },
+        {
+            "title": "mapped v4",
+            "description": "",
+            "author": "",
+            "link": "https://[::ffff:192.0.2.1]/x",
+            "ts": null
+        },
+        {
+            "title": "invalid host",
+            "description": "",
+            "author": "",
+            "link": "https:",
+            "ts": null
+        },
+        {
+            "title": "nine groups",
+            "description": "",
+            "author": "",
+            "link": "https:",
+            "ts": null
+        }
+    ],
+    "odd-urls.xml": [
+        {
+            "title": "space",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a%20b",
+            "ts": null
+        },
+        {
+            "title": "double quote",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a%22b",
+            "ts": null
+        },
+        {
+            "title": "apostrophe",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a'b",
+            "ts": null
+        },
+        {
+            "title": "brackets",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a%5Bb%5Dc",
+            "ts": null
+        },
+        {
+            "title": "braces",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a%7Bb%7Dc",
+            "ts": null
+        },
+        {
+            "title": "pipe",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a%7Cb",
+            "ts": null
+        },
+        {
+            "title": "backslash",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a%5Cb",
+            "ts": null
+        },
+        {
+            "title": "caret",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a%5Eb",
+            "ts": null
+        },
+        {
+            "title": "backtick",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a%60b",
+            "ts": null
+        },
+        {
+            "title": "non ascii",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/%E6%97%A5%E6%9C%AC%E8%AA%9E?q=%E6%97%A5%E6%9C%AC#%E6%97%A5%E6%9C%AC",
+            "ts": null
+        },
+        {
+            "title": "tilde escape",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/~user",
+            "ts": null
+        },
+        {
+            "title": "slash escape lower",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a%2Fb",
+            "ts": null
+        },
+        {
+            "title": "slash escape upper",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a%2Fb",
+            "ts": null
+        },
+        {
+            "title": "stray percent",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a%25b",
+            "ts": null
+        },
+        {
+            "title": "empty query",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a?",
+            "ts": null
+        },
+        {
+            "title": "empty fragment",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a#",
+            "ts": null
+        },
+        {
+            "title": "uppercase",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/Path",
+            "ts": null
+        },
+        {
+            "title": "http default port",
+            "description": "",
+            "author": "",
+            "link": "http://example.com/p",
+            "ts": null
+        },
+        {
+            "title": "https default port",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/p",
+            "ts": null
+        },
+        {
+            "title": "userinfo",
+            "description": "",
+            "author": "",
+            "link": "https://user:pw@example.com/p",
+            "ts": null
+        },
+        {
+            "title": "non numeric port",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/",
+            "ts": null
+        },
+        {
+            "title": "out of range port",
+            "description": "",
+            "author": "",
+            "link": "https://example.com:65536/p",
+            "ts": null
+        },
+        {
+            "title": "scheme relative",
+            "description": "",
+            "author": "",
+            "link": "https://other.example.com/p",
+            "ts": null
+        },
+        {
+            "title": "mailto",
+            "description": "",
+            "author": "",
+            "link": "mailto:a@example.com",
+            "ts": null
+        },
+        {
+            "title": "data",
+            "description": "",
+            "author": "",
+            "link": "data:text/plain,hi",
+            "ts": null
+        },
+        {
+            "title": "current dir",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/blog/a/b",
+            "ts": null
+        },
+        {
+            "title": "dot segments",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/up/x",
+            "ts": null
+        },
+        {
+            "title": "spaces in query and fragment",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/a?b=1%202#c%20d",
+            "ts": null
+        }
+    ],
+    "internal-entity.xml": [
+        {
+            "title": "Example &amp;amp; Co news",
+            "description": "Example &amp; Co Copyright 2025 item",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": 1764583200
+        }
+    ],
+    "rdf-empty.xml": [
+        {
+            "title": "Plain item under RDF",
+            "description": "Only a plain item",
+            "author": "",
+            "link": "https://example.com/r1",
+            "ts": null
+        }
+    ],
+    "atom-unnamespaced-item.xml": [
+        {
+            "title": "Atom 1.0 entry",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": null
+        },
+        {
+            "title": "Atom 0.3 entry",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": null
+        },
+        {
+            "title": "Plain item",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/plain",
+            "ts": null
+        }
+    ],
+    "rss-no-version.xml": [
+        {
+            "title": "Plain channel item",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": null
+        }
+    ],
+    "content-base64.xml": [
+        {
+            "title": "octet stream",
+            "description": "hello & world",
+            "author": "",
+            "link": "https://example.com/1",
+            "ts": null
+        },
+        {
+            "title": "image png",
+            "description": "hello & world",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": null
+        },
+        {
+            "title": "stray characters",
+            "description": "hello",
+            "author": "",
+            "link": "https://example.com/3",
+            "ts": null
+        },
+        {
+            "title": "stray in the middle",
+            "description": "hello",
+            "author": "",
+            "link": "https://example.com/4",
+            "ts": null
+        },
+        {
+            "title": "whitespace",
+            "description": "hello & world",
+            "author": "",
+            "link": "https://example.com/5",
+            "ts": null
+        },
+        {
+            "title": "empty",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/6",
+            "ts": null
+        }
+    ],
+    "xml-base.xml": [
+        {
+            "title": "feed base wins over feed link",
+            "description": "",
+            "author": "",
+            "link": "https://base.example.com/root/x",
+            "ts": null
+        },
+        {
+            "title": "entry base relative",
+            "description": "",
+            "author": "",
+            "link": "https://base.example.com/root/sub/y",
+            "ts": null
+        },
+        {
+            "title": "entry base absolute",
+            "description": "",
+            "author": "",
+            "link": "https://abs.example.com/dir/z",
+            "ts": null
+        },
+        {
+            "title": "link base absolute",
+            "description": "",
+            "author": "",
+            "link": "https://base.example.com/abs/w",
+            "ts": null
+        },
+        {
+            "title": "link base relative",
+            "description": "",
+            "author": "",
+            "link": "https://base.example.com/up/v",
+            "ts": null
+        },
+        {
+            "title": "link base unresolvable",
+            "description": "",
+            "author": "",
+            "link": "http://%5Bbad/u",
+            "ts": null
+        }
+    ],
+    "xml-base-no-link.xml": [
+        {
+            "title": "relative entry base is dropped",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/y",
+            "ts": null
+        },
+        {
+            "title": "dot segments from the feed url",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/up/x",
+            "ts": null
+        },
+        {
+            "title": "absolute link",
+            "description": "",
+            "author": "",
+            "link": "https://other.example.com/abs",
+            "ts": null
+        }
+    ],
+    "date-locales.xml": [
+        {
+            "title": "year-two-49",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d51",
+            "ts": 2493449460
+        },
+        {
+            "title": "month-de-alt",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d10",
+            "ts": 1764922200
+        },
+        {
+            "title": "month-es-alt",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d11",
+            "ts": 1757059860
+        },
+        {
+            "title": "month-de",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d3",
+            "ts": 1741161780
+        },
+        {
+            "title": "month-nl",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d1",
+            "ts": 1741161660
+        },
+        {
+            "title": "month-fr",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d2",
+            "ts": 1738742520
+        },
+        {
+            "title": "partial-month",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d68",
+            "ts": 1738368000
+        },
+        {
+            "title": "rfc850-no-seconds",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d56",
+            "ts": 1736153760
+        },
+        {
+            "title": "zone-BIT",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d26",
+            "ts": 1736108760
+        },
+        {
+            "title": "zone-NUT",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d37",
+            "ts": 1736105820
+        },
+        {
+            "title": "offset-negative",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d48",
+            "ts": 1736101080
+        },
+        {
+            "title": "zone-AKST",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d25",
+            "ts": 1736097900
+        },
+        {
+            "title": "zone-lowercase",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d46",
+            "ts": 1736095560
+        },
+        {
+            "title": "zone-HAC",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d31",
+            "ts": 1736083860
+        },
+        {
+            "title": "zone-ECT",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d29",
+            "ts": 1736083740
+        },
+        {
+            "title": "zone-HNA",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d32",
+            "ts": 1736080320
+        },
+        {
+            "title": "zone-CLST",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d28",
+            "ts": 1736080080
+        },
+        {
+            "title": "zone-FNT",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d30",
+            "ts": 1736073000
+        },
+        {
+            "title": "partial-time",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d70",
+            "ts": 1736068200
+        },
+        {
+            "title": "compact-datetime",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d65",
+            "ts": 1736067900
+        },
+        {
+            "title": "fraction-zeros",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d63",
+            "ts": 1736067780
+        },
+        {
+            "title": "fraction-short",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d62",
+            "ts": 1736067721
+        },
+        {
+            "title": "comment-nested",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d60",
+            "ts": 1736067600
+        },
+        {
+            "title": "comment",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d59",
+            "ts": 1736067540
+        },
+        {
+            "title": "asctime-single-space",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d58",
+            "ts": 1736067480
+        },
+        {
+            "title": "asctime",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d57",
+            "ts": 1736067420
+        },
+        {
+            "title": "rfc850",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d55",
+            "ts": 1736067300
+        },
+        {
+            "title": "zone-unknown-five",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d45",
+            "ts": 1736066700
+        },
+        {
+            "title": "zone-unknown-pair",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d44",
+            "ts": 1736066640
+        },
+        {
+            "title": "day-ru",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d23",
+            "ts": 1736065380
+        },
+        {
+            "title": "day-el",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d22",
+            "ts": 1736065320
+        },
+        {
+            "title": "day-hu",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d21",
+            "ts": 1736065260
+        },
+        {
+            "title": "day-fi",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d20",
+            "ts": 1736065200
+        },
+        {
+            "title": "day-es",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d19",
+            "ts": 1736065140
+        },
+        {
+            "title": "day-it",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d18",
+            "ts": 1736065080
+        },
+        {
+            "title": "day-de-long",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d17",
+            "ts": 1736065020
+        },
+        {
+            "title": "day-de",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d16",
+            "ts": 1736064960
+        },
+        {
+            "title": "day-fr",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d15",
+            "ts": 1736064900
+        },
+        {
+            "title": "day-nl",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d14",
+            "ts": 1736064840
+        },
+        {
+            "title": "day-en",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d13",
+            "ts": 1736064780
+        },
+        {
+            "title": "month-ru-alt",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d12",
+            "ts": 1736064720
+        },
+        {
+            "title": "month-ru",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d9",
+            "ts": 1736064540
+        },
+        {
+            "title": "month-el",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d8",
+            "ts": 1736064480
+        },
+        {
+            "title": "month-hu",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d7",
+            "ts": 1736064420
+        },
+        {
+            "title": "month-fi",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d6",
+            "ts": 1736064360
+        },
+        {
+            "title": "month-es",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d5",
+            "ts": 1736064300
+        },
+        {
+            "title": "month-it",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d4",
+            "ts": 1736064240
+        },
+        {
+            "title": "month-en",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d0",
+            "ts": 1736064000
+        },
+        {
+            "title": "compact-partial",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d66",
+            "ts": 1736060760
+        },
+        {
+            "title": "fraction-long",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d64",
+            "ts": 1736060640
+        },
+        {
+            "title": "comment-before-zone",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d61",
+            "ts": 1736060460
+        },
+        {
+            "title": "zone-MESZ",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d35",
+            "ts": 1736058900
+        },
+        {
+            "title": "zone-CEDT",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d27",
+            "ts": 1736058420
+        },
+        {
+            "title": "zone-IRST",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d33",
+            "ts": 1736053380
+        },
+        {
+            "title": "zone-RET",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d39",
+            "ts": 1736051940
+        },
+        {
+            "title": "zone-TMT",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d41",
+            "ts": 1736048460
+        },
+        {
+            "title": "offset-positive",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d47",
+            "ts": 1736047020
+        },
+        {
+            "title": "zone-KRAT",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d34",
+            "ts": 1736040840
+        },
+        {
+            "title": "zone-SGT",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d40",
+            "ts": 1736037600
+        },
+        {
+            "title": "zone-MYT",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d36",
+            "ts": 1736037360
+        },
+        {
+            "title": "compact-date",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d67",
+            "ts": 1736035200
+        },
+        {
+            "title": "zone-WIT",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d43",
+            "ts": 1736034180
+        },
+        {
+            "title": "zone-ACDT",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d24",
+            "ts": 1736027640
+        },
+        {
+            "title": "zone-VLAST",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d42",
+            "ts": 1736026920
+        },
+        {
+            "title": "zone-PHOT",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d38",
+            "ts": 1736019480
+        },
+        {
+            "title": "offset-unusual",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d49",
+            "ts": 1736017440
+        },
+        {
+            "title": "partial-year",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d69",
+            "ts": 1735689600
+        },
+        {
+            "title": "year-three",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d54",
+            "ts": 1672908840
+        },
+        {
+            "title": "year-two-69",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d53",
+            "ts": -31158420
+        },
+        {
+            "title": "year-two-50",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d52",
+            "ts": -630774480
+        },
+        {
+            "title": "offset-signless",
+            "description": "",
+            "author": "",
+            "link": "https://example.com/d50",
+            "ts": -45441529800
+        }
+    ],
+    "real-discuss.atom": [
+        {
+            "title": ":)",
+            "description": "hello :)",
+            "author": "PlasmaRift",
+            "link": "https://tds.wiki/f/p/703022",
+            "ts": 1797185848
+        },
+        {
+            "title": "Im like a month late",
+            "description": "Don’t snipe me on tik of the tok pls",
+            "author": "Yan234",
+            "link": "https://tds.wiki/f/p/703021",
+            "ts": 1797185075
+        },
+        {
+            "title": "Fallen Honor Guard SUCKS!!!!!",
+            "description": "guys, it it just me or it it a bug, every time i kill the fallen honor guard the puddles will stay forever, even until the end of the game? (my games are 10 minutes with timescale)",
+            "author": "Minordance2022",
+            "link": "https://tds.wiki/f/p/703020",
+            "ts": 1797181703
+        },
+        {
+            "title": "guys",
+            "description": "do any of y'all have a good reference sheet for Lord Exo (including his sword)?  its for a peak drawing I'm trying to cook up",
+            "author": "PlasmaRift",
+            "link": "https://tds.wiki/f/p/703019",
+            "ts": 1797180955
+        },
+        {
+            "title": "im switching up on engineer",
+            "description": "As much as I hate to say it,, yan was right engineer is goated and I understand why. Basically I was using engi cuz I didnt wanna actually try to play the game and then I realized if you combined her own dps with the sentries.... She had like under 150 cost efficiency. Obviously her early games still shit I despise it but ive started to realize for her cost efficiency her mid and late game is absolutely busted and 6 engineers gives you like 396 dps each thats 2.4k dps so shes an actual viable op…",
+            "author": "Tehm",
+            "link": "https://tds.wiki/f/p/703018",
+            "ts": 1797173460
+        },
+        {
+            "title": "three",
+            "description": "why does he spawn 3",
+            "author": "AwesomeTurtle1532",
+            "link": "https://tds.wiki/f/p/703017",
+            "ts": 1797172770
+        },
+        {
+            "title": "are you furry",
+            "description": "i need to knw if your a furry",
+            "author": "Surgems 2",
+            "link": "https://tds.wiki/f/p/703016",
+            "ts": 1797170923
+        },
+        {
+            "title": "One thousand cherry trees",
+            "description": "Wow wow another commander piece that’s referencing a Vocaloid song (this one specifically https://youtu.be/shs0rAiwsGQ?si=yZ-qU-UucQLx0ZUC)  Must be your lucky week!   I accidentally gave them Yaoi proportions whoops   Ey speaking of Yaoi did you know that my mom owns a copy of the rare Yaoi “pure”?  Now you do",
+            "author": "A Commander Cult leader",
+            "link": "https://tds.wiki/f/p/703015",
+            "ts": 1797169966
+        }
+    ],
+    "real-x.atom": [
+        {
+            "title": "RT @WikiaColours: NVM THEY ADDED THE WIKI MAP I HAD BACK IN 2020 THIS IS THE BEST UPDATE EVER! https://t.co/DU…",
+            "description": "RT @WikiaColours: NVM THEY ADDED THE WIKI MAP I HAD BACK IN 2020 THIS IS THE BEST UPDATE EVER! pic.x.com/DUKemHtOmd",
+            "author": "@isalteregoout",
+            "link": "https://x.com/isalteregoout/status/2131450877135204447",
+            "ts": 1797012464
+        },
+        {
+            "title": "ok i just read through them and yeah a lot of them were bugs that are fixed a while back but never got announc…",
+            "description": "ok i just read through them and yeah a lot of them were bugs that are fixed a while back but never got announced lol",
+            "author": "@isalteregoout",
+            "link": "https://x.com/isalteregoout/status/2131450403816436169",
+            "ts": 1797012351
+        },
+        {
+            "title": "Just to be clear, Part 2 is a completely new event",
+            "description": "Just to be clear, Part 2 is a completely new eventGuessing they're just recycling most of Krampus Revenge for Part 1 as a filler",
+            "author": "@isalteregoout",
+            "link": "https://x.com/isalteregoout/status/2131441654154350697",
+            "ts": 1797010265
+        },
+        {
+            "title": "RT @gthyhrfb: bro is alterego pilled #alteregoroblox https://t.co/kRhZhziD2S",
+            "description": "RT @gthyhrfb: bro is alterego pilled #alteregoroblox pic.x.com/kRhZhziD2S",
+            "author": "@isalteregoout",
+            "link": "https://x.com/isalteregoout/status/2131440666622165282",
+            "ts": 1797010029
+        },
+        {
+            "title": "ok that's surprisingly long https://t.co/cbnDoZcs6G",
+            "description": "ok that's surprisingly long pic.x.com/cbnDoZcs6G",
+            "author": "@isalteregoout",
+            "link": "https://x.com/isalteregoout/status/2131440601233236286",
+            "ts": 1797010014
+        },
+        {
+            "title": "One thing I think that's a litttttle bit of a stretch here is enemies being modernized, when it's already been…",
+            "description": "One thing I think that's a litttttle bit of a stretch here is enemies being modernized, when it's already been done since the Frost Mode pic.x.com/rfyxVzb0OB",
+            "author": "@isalteregoout",
+            "link": "https://x.com/isalteregoout/status/2131440344411607390",
+            "ts": 1797009953
+        },
+        {
+            "title": "unc still got it 😭💔 https://t.co/5rlTxQvUKO",
+            "description": "unc still got it 😭💔 pic.x.com/5rlTxQvUKO",
+            "author": "@isalteregoout",
+            "link": "https://x.com/isalteregoout/status/2131439395706175786",
+            "ts": 1797009726
+        },
+        {
+            "title": "Not even a second season and PVP is already being reworked early next year 😭 https://t.co/E2VOPVD8M3",
+            "description": "Not even a second season and PVP is already being reworked early next year 😭 pic.x.com/E2VOPVD8M3",
+            "author": "@isalteregoout",
+            "link": "https://x.com/isalteregoout/status/2130758299419308525",
+            "ts": 1796847340
+        }
+    ],
+    "internal-entities.xml": [
+        {
+            "title": "a &lt;b&gt;bold&lt;/b&gt; c World &amp;amp; friends &amp;who; &amp;who;  single quoted",
+            "description": "&amp;who; &amp;who;",
+            "author": "N World &amp;amp; friends",
+            "link": "https://example.com/1?x=World%20&amp;%20friends",
+            "ts": null
+        },
+        {
+            "title": "second",
+            "description": "x &lt;b&gt;bold&lt;/b&gt; World &amp;amp; friends",
+            "author": "",
+            "link": "https://example.com/2",
+            "ts": null
+        }
+    ]
+}

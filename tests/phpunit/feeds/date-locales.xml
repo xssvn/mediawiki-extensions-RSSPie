@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Date locales</title><link>https://example.com/</link>
+		<item><title>month-en</title><link>https://example.com/d0</link><pubDate>Fri, 05 Jan 2025 08:00:00 +0000</pubDate></item>
+		<item><title>month-nl</title><link>https://example.com/d1</link><pubDate>Fri, 05 maart 2025 08:01:00 +0000</pubDate></item>
+		<item><title>month-fr</title><link>https://example.com/d2</link><pubDate>Fri, 05 février 2025 08:02:00 +0000</pubDate></item>
+		<item><title>month-de</title><link>https://example.com/d3</link><pubDate>Fri, 05 märz 2025 08:03:00 +0000</pubDate></item>
+		<item><title>month-it</title><link>https://example.com/d4</link><pubDate>Fri, 05 gennaio 2025 08:04:00 +0000</pubDate></item>
+		<item><title>month-es</title><link>https://example.com/d5</link><pubDate>Fri, 05 enero 2025 08:05:00 +0000</pubDate></item>
+		<item><title>month-fi</title><link>https://example.com/d6</link><pubDate>Fri, 05 tammikuu 2025 08:06:00 +0000</pubDate></item>
+		<item><title>month-hu</title><link>https://example.com/d7</link><pubDate>Fri, 05 január 2025 08:07:00 +0000</pubDate></item>
+		<item><title>month-el</title><link>https://example.com/d8</link><pubDate>Fri, 05 Ιαν 2025 08:08:00 +0000</pubDate></item>
+		<item><title>month-ru</title><link>https://example.com/d9</link><pubDate>Fri, 05 января 2025 08:09:00 +0000</pubDate></item>
+		<item><title>month-de-alt</title><link>https://example.com/d10</link><pubDate>Fri, 05 dez 2025 08:10:00 +0000</pubDate></item>
+		<item><title>month-es-alt</title><link>https://example.com/d11</link><pubDate>Fri, 05 setiembre 2025 08:11:00 +0000</pubDate></item>
+		<item><title>month-ru-alt</title><link>https://example.com/d12</link><pubDate>Fri, 05 Янв 2025 08:12:00 +0000</pubDate></item>
+		<item><title>day-en</title><link>https://example.com/d13</link><pubDate>Mon, 05 Jan 2025 08:13:00 +0000</pubDate></item>
+		<item><title>day-nl</title><link>https://example.com/d14</link><pubDate>maandag, 05 Jan 2025 08:14:00 +0000</pubDate></item>
+		<item><title>day-fr</title><link>https://example.com/d15</link><pubDate>lundi, 05 Jan 2025 08:15:00 +0000</pubDate></item>
+		<item><title>day-de</title><link>https://example.com/d16</link><pubDate>so, 05 Jan 2025 08:16:00 +0000</pubDate></item>
+		<item><title>day-de-long</title><link>https://example.com/d17</link><pubDate>sonnabend, 05 Jan 2025 08:17:00 +0000</pubDate></item>
+		<item><title>day-it</title><link>https://example.com/d18</link><pubDate>lunedì, 05 Jan 2025 08:18:00 +0000</pubDate></item>
+		<item><title>day-es</title><link>https://example.com/d19</link><pubDate>sábado, 05 Jan 2025 08:19:00 +0000</pubDate></item>
+		<item><title>day-fi</title><link>https://example.com/d20</link><pubDate>keskiviikko, 05 Jan 2025 08:20:00 +0000</pubDate></item>
+		<item><title>day-hu</title><link>https://example.com/d21</link><pubDate>hétfő, 05 Jan 2025 08:21:00 +0000</pubDate></item>
+		<item><title>day-el</title><link>https://example.com/d22</link><pubDate>Δευ, 05 Jan 2025 08:22:00 +0000</pubDate></item>
+		<item><title>day-ru</title><link>https://example.com/d23</link><pubDate>Ср., 05 Jan 2025 08:23:00 +0000</pubDate></item>
+		<item><title>zone-ACDT</title><link>https://example.com/d24</link><pubDate>Fri, 05 Jan 2025 08:24:00 ACDT</pubDate></item>
+		<item><title>zone-AKST</title><link>https://example.com/d25</link><pubDate>Fri, 05 Jan 2025 08:25:00 AKST</pubDate></item>
+		<item><title>zone-BIT</title><link>https://example.com/d26</link><pubDate>Fri, 05 Jan 2025 08:26:00 BIT</pubDate></item>
+		<item><title>zone-CEDT</title><link>https://example.com/d27</link><pubDate>Fri, 05 Jan 2025 08:27:00 CEDT</pubDate></item>
+		<item><title>zone-CLST</title><link>https://example.com/d28</link><pubDate>Fri, 05 Jan 2025 08:28:00 CLST</pubDate></item>
+		<item><title>zone-ECT</title><link>https://example.com/d29</link><pubDate>Fri, 05 Jan 2025 08:29:00 ECT</pubDate></item>
+		<item><title>zone-FNT</title><link>https://example.com/d30</link><pubDate>Fri, 05 Jan 2025 08:30:00 FNT</pubDate></item>
+		<item><title>zone-HAC</title><link>https://example.com/d31</link><pubDate>Fri, 05 Jan 2025 08:31:00 HAC</pubDate></item>
+		<item><title>zone-HNA</title><link>https://example.com/d32</link><pubDate>Fri, 05 Jan 2025 08:32:00 HNA</pubDate></item>
+		<item><title>zone-IRST</title><link>https://example.com/d33</link><pubDate>Fri, 05 Jan 2025 08:33:00 IRST</pubDate></item>
+		<item><title>zone-KRAT</title><link>https://example.com/d34</link><pubDate>Fri, 05 Jan 2025 08:34:00 KRAT</pubDate></item>
+		<item><title>zone-MESZ</title><link>https://example.com/d35</link><pubDate>Fri, 05 Jan 2025 08:35:00 MESZ</pubDate></item>
+		<item><title>zone-MYT</title><link>https://example.com/d36</link><pubDate>Fri, 05 Jan 2025 08:36:00 MYT</pubDate></item>
+		<item><title>zone-NUT</title><link>https://example.com/d37</link><pubDate>Fri, 05 Jan 2025 08:37:00 NUT</pubDate></item>
+		<item><title>zone-PHOT</title><link>https://example.com/d38</link><pubDate>Fri, 05 Jan 2025 08:38:00 PHOT</pubDate></item>
+		<item><title>zone-RET</title><link>https://example.com/d39</link><pubDate>Fri, 05 Jan 2025 08:39:00 RET</pubDate></item>
+		<item><title>zone-SGT</title><link>https://example.com/d40</link><pubDate>Fri, 05 Jan 2025 08:40:00 SGT</pubDate></item>
+		<item><title>zone-TMT</title><link>https://example.com/d41</link><pubDate>Fri, 05 Jan 2025 08:41:00 TMT</pubDate></item>
+		<item><title>zone-VLAST</title><link>https://example.com/d42</link><pubDate>Fri, 05 Jan 2025 08:42:00 VLAST</pubDate></item>
+		<item><title>zone-WIT</title><link>https://example.com/d43</link><pubDate>Fri, 05 Jan 2025 08:43:00 WIT</pubDate></item>
+		<item><title>zone-unknown-pair</title><link>https://example.com/d44</link><pubDate>Fri, 05 Jan 2025 08:44:00 XY</pubDate></item>
+		<item><title>zone-unknown-five</title><link>https://example.com/d45</link><pubDate>Fri, 05 Jan 2025 08:45:00 ABCDE</pubDate></item>
+		<item><title>zone-lowercase</title><link>https://example.com/d46</link><pubDate>Fri, 05 Jan 2025 08:46:00 pst</pubDate></item>
+		<item><title>offset-positive</title><link>https://example.com/d47</link><pubDate>Fri, 05 Jan 2025 08:47:00 +0530</pubDate></item>
+		<item><title>offset-negative</title><link>https://example.com/d48</link><pubDate>Fri, 05 Jan 2025 08:48:00 -0930</pubDate></item>
+		<item><title>offset-unusual</title><link>https://example.com/d49</link><pubDate>Fri, 05 Jan 2025 08:49:00 +1345</pubDate></item>
+		<item><title>offset-signless</title><link>https://example.com/d50</link><pubDate>Fri, 05 Jan 2025 08:50:00 0530</pubDate></item>
+		<item><title>year-two-49</title><link>https://example.com/d51</link><pubDate>Fri, 05 Jan 49 08:51:00 +0000</pubDate></item>
+		<item><title>year-two-50</title><link>https://example.com/d52</link><pubDate>Fri, 05 Jan 50 08:52:00 +0000</pubDate></item>
+		<item><title>year-two-69</title><link>https://example.com/d53</link><pubDate>Fri, 05 Jan 69 08:53:00 +0000</pubDate></item>
+		<item><title>year-three</title><link>https://example.com/d54</link><pubDate>Fri, 05 Jan 123 08:54:00 +0000</pubDate></item>
+		<item><title>rfc850</title><link>https://example.com/d55</link><pubDate>Monday, 05-Jan-25 08:55:00 GMT</pubDate></item>
+		<item><title>rfc850-no-seconds</title><link>https://example.com/d56</link><pubDate>Monday, 05-Jan-25 08:56 GMT</pubDate></item>
+		<item><title>asctime</title><link>https://example.com/d57</link><pubDate>Mon Jan  5 08:57:00 2025</pubDate></item>
+		<item><title>asctime-single-space</title><link>https://example.com/d58</link><pubDate>Mon Jan 5 08:58:00 2025</pubDate></item>
+		<item><title>comment</title><link>https://example.com/d59</link><pubDate>Fri, 05 Jan 2025 08:59:00 +0000 (UTC)</pubDate></item>
+		<item><title>comment-nested</title><link>https://example.com/d60</link><pubDate>Fri, 05 Jan 2025 08:60:00 +0000 (a (b) c)</pubDate></item>
+		<item><title>comment-before-zone</title><link>https://example.com/d61</link><pubDate>Fri, 05 Jan 2025 08:61:00 (UTC) +0200</pubDate></item>
+		<item><title>fraction-short</title><link>https://example.com/d62</link><pubDate>2025-01-05T08:62:00.5Z</pubDate></item>
+		<item><title>fraction-zeros</title><link>https://example.com/d63</link><pubDate>2025-01-05T08:63:00.000Z</pubDate></item>
+		<item><title>fraction-long</title><link>https://example.com/d64</link><pubDate>2025-01-05T08:64:00.123456+02:00</pubDate></item>
+		<item><title>compact-datetime</title><link>https://example.com/d65</link><pubDate>20250105T086500Z</pubDate></item>
+		<item><title>compact-partial</title><link>https://example.com/d66</link><pubDate>20250105T0866+0200</pubDate></item>
+		<item><title>compact-date</title><link>https://example.com/d67</link><pubDate>20250105</pubDate></item>
+		<item><title>partial-month</title><link>https://example.com/d68</link><pubDate>2025-02</pubDate></item>
+		<item><title>partial-year</title><link>https://example.com/d69</link><pubDate>2025</pubDate></item>
+		<item><title>partial-time</title><link>https://example.com/d70</link><pubDate>2025-01-05T08:70Z</pubDate></item>
+</channel></rss>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:base="https://base.example.com/root/">
+	<title>Links</title>
+	<link rel="alternate" href="https://example.com/"/>
+	<entry><title>alternate</title><link rel="alternate" href="https://example.com/a"/><link rel="enclosure" href="https://example.com/a.jpg"/><link rel="self" href="https://example.com/a.xml"/></entry>
+	<entry><title>no rel</title><link href="https://example.com/b"/></entry>
+	<entry><title>self only</title><link rel="self" href="https://example.com/c.xml"/></entry>
+	<entry><title>enclosure only</title><link rel="enclosure" href="https://example.com/d.jpg"/></entry>
+	<entry><title>two alternates</title><link rel="alternate" href="https://example.com/e1"/><link rel="alternate" href="https://example.com/e2"/></entry>
+	<entry><title>duplicate alternates</title><link rel="alternate" href="https://example.com/f"/><link rel="alternate" href="https://example.com/f"/></entry>
+	<entry><title>relative root</title><link rel="alternate" href="/r"/></entry>
+	<entry><title>relative path</title><link rel="alternate" href="p/q"/></entry>
+	<entry><title>dot segments</title><link rel="alternate" href="../up/./down/../x"/></entry>
+	<entry><title>query only</title><link rel="alternate" href="?q=1"/></entry>
+	<entry><title>fragment only</title><link rel="alternate" href="#frag"/></entry>
+	<entry><title>empty href</title><link rel="alternate" href=""/></entry>
+	<entry><title>ampersand</title><link rel="alternate" href="https://example.com/x?a=1&amp;b=2"/></entry>
+	<entry><title>uppercase</title><link rel="alternate" href="HTTPS://EXAMPLE.COM/Path"/></entry>
+	<entry><title>default port</title><link rel="alternate" href="https://example.com:443/p"/></entry>
+	<entry><title>space in path</title><link rel="alternate" href="https://example.com/a b"/></entry>
+	<entry><title>unicode path</title><link rel="alternate" href="https://example.com/日本語"/></entry>
+	<entry><title>scheme relative</title><link rel="alternate" href="//other.example.com/p"/></entry>
+	<entry><title>mailto</title><link rel="alternate" href="mailto:a@example.com"/></entry>
+	<entry><title>entry xml base</title><link rel="alternate" xml:base="https://entry.example.com/" href="rel"/></entry>
+	<entry><title>link xml base</title><link rel="alternate" xml:base="https://link.example.com/dir/" href="rel2"/></entry>
+	<entry><title>relative xml base</title><link rel="alternate" xml:base="sub/" href="rel3"/></entry>
+	<entry><title>unresolvable xml base</title><link rel="alternate" xml:base="http://[bad" href="rel4"/></entry>
+	<entry><title>no link</title></entry>
+	<entry><title>link without href</title><link rel="alternate"/></entry>
+	<entry><title>percent escapes</title><link rel="alternate" href="https://example.com/%7Euser/%2fa%20b"/></entry>
+	<entry><title>no scheme</title><link rel="alternate" href="example.com/noscheme"/></entry>
+</feed>

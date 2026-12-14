@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Links</title><link>https://example.com/blog/</link>
+	<item><title>relative root</title><link>/a/b</link></item>
+	<item><title>relative path</title><link>c/d</link></item>
+	<item><title>ampersand</title><link>https://example.com/x?a=1&amp;b=2</link></item>
+	<item><title>guid permalink</title><guid isPermaLink="true">https://example.com/guid</guid></item>
+	<item><title>guid not permalink</title><link>https://example.com/5</link><guid isPermaLink="false">https://example.com/guid2</guid></item>
+	<item><title>guid no attribute</title><guid>https://example.com/guid3</guid></item>
+	<item><title>guid uppercase true</title><guid isPermaLink="TRUE">https://example.com/guid4</guid></item>
+	<item><title>guid spaced true</title><guid isPermaLink=" true ">https://example.com/guid5</guid></item>
+	<item><title>atom alternate beats link</title><link>https://example.com/rss-link</link><atom:link rel="alternate" href="https://example.com/atom-link"/></item>
+	<item><title>atom self only</title><atom:link rel="self" href="https://example.com/self"/></item>
+	<item><title>no link</title></item>
+	<item><title>empty link</title><link></link></item>
+	<item><title>two links</title><link>https://example.com/first</link><link>https://example.com/second</link></item>
+</channel></rss>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel><title>iTunes</title><link>https://example.com/</link>
+	<item><title>summary</title><link>https://example.com/1</link><itunes:summary>&lt;p&gt;itunes summary&lt;/p&gt;</itunes:summary></item>
+	<item><title>subtitle</title><link>https://example.com/2</link><itunes:subtitle>itunes subtitle &amp; more</itunes:subtitle></item>
+	<item><title>summary beats subtitle</title><link>https://example.com/3</link><itunes:summary>summary</itunes:summary><itunes:subtitle>subtitle</itunes:subtitle></item>
+	<item><title>empty summary falls to subtitle</title><link>https://example.com/4</link><itunes:summary></itunes:summary><itunes:subtitle>subtitle</itunes:subtitle></item>
+</channel></rss>

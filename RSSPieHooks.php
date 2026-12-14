@@ -84,7 +84,10 @@ class RSSPieHooks
 		//Never fetch the feed while rendering a page; output a placeholder instead.
 		$rows = RSSPieFeed::getRows($args, false);
 		if ($rows === null) {
-			return self::renderPlaceholder($parser, $args);
+			return self::renderPlaceholder(
+				$parser,
+				array_intersect_key($args, $defaultArgs),
+			);
 		}
 
 		$wikitext = RSSPieFeed::renderTags(
@@ -100,31 +103,12 @@ class RSSPieHooks
 			: $parser->recursiveTagParse($wikitext);
 	}
 
-	/**
-	 * Renders the async placeholder for a feed that is not cached yet.
-	 *
-	 * @access	private
-	 * @param	object	Parser Object
-	 * @param	array	Array of arguments passed to tag.
-	 * @return	string	Placeholder markup
-	 */
 	private static function renderPlaceholder(Parser $parser, array $args)
 	{
 		$parser->getOutput()->addModules(["ext.rsspie"]);
 
 		$attributes = "";
-		$allowed = [
-			"url",
-			"max",
-			"descriptionlength",
-			"dateformat",
-			"filterin",
-			"filterout",
-			"sort",
-			"itemtemplate",
-		];
-		foreach ($allowed as $key) {
-			$value = array_key_exists($key, $args) ? $args[$key] : "";
+		foreach ($args as $key => $value) {
 			$attributes .=
 				" data-rsspie-" .
 				$key .
@@ -132,14 +116,10 @@ class RSSPieHooks
 				htmlspecialchars((string) $value, ENT_QUOTES) .
 				"'";
 		}
-
-		$title = $parser->getTitle();
-		if ($title !== null) {
-			$attributes .=
-				" data-rsspie-page='" .
-				htmlspecialchars($title->getPrefixedText(), ENT_QUOTES) .
-				"'";
-		}
+		$attributes .=
+			" data-rsspie-page='" .
+			htmlspecialchars($parser->getTitle()->getPrefixedText(), ENT_QUOTES) .
+			"'";
 
 		$errorText = wfMessage("rsspie_load_error")->escaped();
 

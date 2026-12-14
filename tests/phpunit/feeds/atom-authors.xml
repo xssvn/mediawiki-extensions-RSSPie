@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+	<title>Authors</title>
+	<link rel="alternate" href="https://example.com/"/>
+	<author><name>Feed Author</name></author>
+	<entry><title>entry author</title><link href="https://example.com/1"/><author><name>Entry Author &amp; Co</name></author></entry>
+	<entry><title>entry author no name</title><link href="https://example.com/2"/><author><email>x@example.com</email></author></entry>
+	<entry><title>no entry author</title><link href="https://example.com/3"/></entry>
+	<entry><title>two entry authors</title><link href="https://example.com/4"/><author><name>First</name></author><author><name>Second</name></author></entry>
+	<entry><title>dc creator</title><link href="https://example.com/5"/><dc:creator>DC &amp; Creator</dc:creator></entry>
+	<entry><title>itunes author</title><link href="https://example.com/6"/><itunes:author>Itunes Author</itunes:author></entry>
+	<entry><title>atom author and dc</title><link href="https://example.com/7"/><author><name>Atom First</name></author><dc:creator>DC Second</dc:creator></entry>
+	<entry><title>author name with markup</title><link href="https://example.com/8"/><author><name>A &lt;b&gt;B&lt;/b&gt; C</name></author></entry>
+	<entry><title>empty author name</title><link href="https://example.com/9"/><author><name></name></author></entry>
+</feed>

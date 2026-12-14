@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>Unnamespaced item</title>
+	<link rel="alternate" href="https://example.com/"/>
+	<item xmlns=""><title>Plain item</title><link>https://example.com/plain</link></item>
+	<entry><title>Atom 1.0 entry</title><link href="https://example.com/1"/></entry>
+	<entry xmlns="http://purl.org/atom/ns#"><title>Atom 0.3 entry</title><link rel="alternate" href="https://example.com/2"/></entry>
+</feed>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+	<channel>
+		<title>RSS 2.0</title>
+		<link>https://example.com/</link>
+		<description>Channel description</description>
+		<item>
+			<title>First &amp; item</title>
+			<link>https://example.com/1</link>
+			<description>&lt;p&gt;HTML description&lt;/p&gt;</description>
+			<pubDate>Mon, 01 Dec 2025 10:00:00 +0000</pubDate>
+			<guid isPermaLink="false">1</guid>
+		</item>
+		<item>
+			<title>Second</title>
+			<link>https://example.com/2</link>
+			<description>Plain description</description>
+			<pubDate>Sun, 30 Nov 2025 10:00:00 +0000</pubDate>
+		</item>
+	</channel>
+</rss>

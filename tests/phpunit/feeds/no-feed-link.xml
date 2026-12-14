@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>No feed level link</title>
+	<entry><title>relative root</title><link rel="alternate" href="/r"/></entry>
+	<entry><title>relative path</title><link rel="alternate" href="p/q"/></entry>
+	<entry><title>empty href</title><link rel="alternate" href=""/></entry>
+	<entry><title>absolute</title><link rel="alternate" href="https://other.example.com/x"/></entry>
+</feed>

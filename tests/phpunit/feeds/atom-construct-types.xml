@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>Construct types</title>
+	<link rel="alternate" href="https://example.com/"/>
+	<entry><title type="text">t text &amp; x</title><summary type="text">s text &amp; x</summary><link href="https://example.com/1"/></entry>
+	<entry><title type="html">&lt;b&gt;t html&lt;/b&gt; &amp;amp; x</title><summary type="html">&lt;i&gt;s html&lt;/i&gt; &amp;amp; x</summary><link href="https://example.com/2"/></entry>
+	<entry><title type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml">t <b>xhtml</b> &amp; x</div></title><summary type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml">s <i>xhtml</i> &amp; x</div></summary><link href="https://example.com/3"/></entry>
+	<entry><title type="text/plain">t text/plain &amp; x</title><summary type="text/plain">s text/plain &amp; x</summary><link href="https://example.com/4"/></entry>
+	<entry><title type="application/foo">t unknown &amp; x</title><summary type="application/foo">s unknown &amp; x</summary><link href="https://example.com/5"/></entry>
+	<entry><title>no type &amp; x</title><summary>no type &amp; x</summary><link href="https://example.com/6"/></entry>
+	<entry><title type="HTML">upper type &amp; x</title><summary type=" HTML ">spaced type &amp; x</summary><link href="https://example.com/7"/></entry>
+	<entry><title type="">empty type &amp; x</title><summary type="">empty type &amp; x</summary><link href="https://example.com/8"/></entry>
+</feed>

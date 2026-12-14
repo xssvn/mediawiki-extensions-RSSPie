@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+	<channel><title>Authors</title><link>https://example.com/</link>
+		<item><title>rss author only</title><link>https://example.com/1</link><author>alice@example.com (Alice Smith)</author></item>
+		<item><title>dc creator only</title><link>https://example.com/2</link><dc:creator>Bob &amp; Co</dc:creator></item>
+		<item><title>both</title><link>https://example.com/3</link><author>carol@example.com (Carol)</author><dc:creator>Carol DC</dc:creator></item>
+		<item><title>atom author</title><link>https://example.com/4</link><atom:author><name>Dave &lt;d&gt;</name></atom:author></item>
+		<item><title>plain author</title><link>https://example.com/5</link><author>Just A Name</author></item>
+		<item><title>itunes author</title><link>https://example.com/6</link><itunes:author>Itunes &amp; Author</itunes:author></item>
+		<item><title>dc 1.0 creator</title><link>https://example.com/7</link><dc:creator xmlns:dc="http://purl.org/dc/elements/1.0/">Old DC</dc:creator></item>
+		<item><title>two dc creators</title><link>https://example.com/8</link><dc:creator>First DC</dc:creator><dc:creator>Second DC</dc:creator></item>
+		<item><title>no author</title><link>https://example.com/9</link></item>
+	</channel>
+</rss>

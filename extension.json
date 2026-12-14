@@ -1,22 +1,25 @@
 {
 	"name": "RSS Pie",
-	"version": "2.3.0",
+	"version": "2.4.0",
 	"author": ["Alexia E. Smith", "Hydra Wiki Platform Team"],
 	"descriptionmsg": "rsspie_description",
 	"license-name": "GPL-2.0-or-later",
 	"type": "parserhook",
 	"requires": {
-		"MediaWiki": ">= 1.47.0"
+		"MediaWiki": ">= 1.46.0"
 	},
 	"MessagesDirs": {
 		"RSSPie": ["i18n"]
 	},
 	"AutoloadClasses": {
 		"ApiRSSPie": "classes/ApiRSSPie.php",
+		"RSSPieDate": "classes/RSSPieDate.php",
 		"RSSPieFeed": "classes/RSSPieFeed.php",
 		"RSSPieHooks": "RSSPieHooks.php",
+		"RSSPieIri": "classes/RSSPieIri.php",
 		"RSSPieParsoidHandler": "classes/RSSPieParsoidHandler.php",
-		"SimplePie": "classes/SimplePie.php"
+		"RSSPieParser": "classes/RSSPieParser.php",
+		"RSSPieSanitize": "classes/RSSPieSanitize.php"
 	},
 	"ParsoidModules": [
 		{

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="https://w3.org/2005/Atom">
+	<title>Wrong namespace</title>
+	<link rel="alternate" href="https://example.com/"/>
+	<entry><title>entry</title><link href="https://example.com/1"/></entry>
+</feed>

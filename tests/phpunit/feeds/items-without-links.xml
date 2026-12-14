@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>No links</title><link>https://example.com/</link>
+	<item><title>no link</title><description>first</description><pubDate>Mon, 01 Dec 2025 10:00:00 +0000</pubDate></item>
+	<item><title>also no link</title><description>second</description><pubDate>Sun, 30 Nov 2025 10:00:00 +0000</pubDate></item>
+</channel></rss>

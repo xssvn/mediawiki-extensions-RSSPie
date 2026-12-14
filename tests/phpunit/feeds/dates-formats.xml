@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Date formats</title><link>https://example.com/</link>
+		<item><title>d0</title><link>https://example.com/d0</link><pubDate>Mon, 01 Dec 2025 10:00:00 +0000</pubDate></item>
+		<item><title>d1</title><link>https://example.com/d1</link><pubDate>Tue, 2 Dec 2025 08:30:00 GMT</pubDate></item>
+		<item><title>d2</title><link>https://example.com/d2</link><pubDate>Wed, 03 Dec 2025 08:30:00 -0500</pubDate></item>
+		<item><title>d3</title><link>https://example.com/d3</link><pubDate>2025-12-04T08:30:00Z</pubDate></item>
+		<item><title>d4</title><link>https://example.com/d4</link><pubDate>2025-12-05T08:30:00+02:00</pubDate></item>
+		<item><title>d5</title><link>https://example.com/d5</link><pubDate>2025-12-06T08:30:00</pubDate></item>
+		<item><title>d6</title><link>https://example.com/d6</link><pubDate>2025-12-07 08:30:00</pubDate></item>
+		<item><title>d7</title><link>https://example.com/d7</link><pubDate>2025-12-08</pubDate></item>
+		<item><title>d8</title><link>https://example.com/d8</link><pubDate>2025-12</pubDate></item>
+		<item><title>d9</title><link>https://example.com/d9</link><pubDate>2025</pubDate></item>
+		<item><title>d10</title><link>https://example.com/d10</link><pubDate>20251209T083000Z</pubDate></item>
+		<item><title>d11</title><link>https://example.com/d11</link><pubDate>2025-12-10T08:30Z</pubDate></item>
+		<item><title>d12</title><link>https://example.com/d12</link><pubDate>2025-12-11T08:30:00.7Z</pubDate></item>
+		<item><title>d13</title><link>https://example.com/d13</link><pubDate>2025-12-12T08:30:00.4Z</pubDate></item>
+		<item><title>d14</title><link>https://example.com/d14</link><pubDate>2025-12-13T08:30:00.123456+02:00</pubDate></item>
+		<item><title>d15</title><link>https://example.com/d15</link><pubDate>2025-12-14T08:30:00.000Z</pubDate></item>
+		<item><title>d16</title><link>https://example.com/d16</link><pubDate>Sat, 29 Sep 2018 12:00:00 EST</pubDate></item>
+		<item><title>d17</title><link>https://example.com/d17</link><pubDate>Sat, 29 Sep 2018 12:00:00 EDT</pubDate></item>
+		<item><title>d18</title><link>https://example.com/d18</link><pubDate>Sat, 29 Sep 2018 12:00:00 XYZ</pubDate></item>
+		<item><title>d19</title><link>https://example.com/d19</link><pubDate>Sat, 29 Sep 2018 12:00:00 UT</pubDate></item>
+		<item><title>d20</title><link>https://example.com/d20</link><pubDate>Sat, 29 Sep 2018 12:00:00 -0000</pubDate></item>
+		<item><title>d21</title><link>https://example.com/d21</link><pubDate>Sat, 29 Sep 2018 12:00:00 +0530</pubDate></item>
+		<item><title>d22</title><link>https://example.com/d22</link><pubDate>Mon, 01 Dec 25 10:00:00 +0000</pubDate></item>
+		<item><title>d23</title><link>https://example.com/d23</link><pubDate>Mon, 01 Dec 69 10:00:00 +0000</pubDate></item>
+		<item><title>d24</title><link>https://example.com/d24</link><pubDate>Mon, 01 Dec 70 10:00:00 +0000</pubDate></item>
+		<item><title>d25</title><link>https://example.com/d25</link><pubDate>Mon, 01 Dec 99 10:00:00 +0000</pubDate></item>
+		<item><title>d26</title><link>https://example.com/d26</link><pubDate>Mon, 01 Dec 2025 10:00:00 +0000 (UTC)</pubDate></item>
+		<item><title>d27</title><link>https://example.com/d27</link><pubDate>Mon, 01 Dec 2025 10:00 +0000</pubDate></item>
+		<item><title>d28</title><link>https://example.com/d28</link><pubDate>Mon, 1 Dec 2025 10:00:00 +0000</pubDate></item>
+		<item><title>d29</title><link>https://example.com/d29</link><pubDate>Monday, 01-Dec-25 10:00:00 GMT</pubDate></item>
+		<item><title>d30</title><link>https://example.com/d30</link><pubDate>Mon Dec  1 10:00:00 2025</pubDate></item>
+		<item><title>d31</title><link>https://example.com/d31</link><pubDate>Mon Dec 1 10:00:00 2025</pubDate></item>
+		<item><title>d32</title><link>https://example.com/d32</link><pubDate>2025-13-45T08:30:00Z</pubDate></item>
+		<item><title>d33</title><link>https://example.com/d33</link><pubDate>2025-02-30T08:30:00Z</pubDate></item>
+		<item><title>d34</title><link>https://example.com/d34</link><pubDate>not a date</pubDate></item>
+		<item><title>d35</title><link>https://example.com/d35</link><pubDate>2025-12-15T25:00:00Z</pubDate></item>
+		<item><title>d36</title><link>https://example.com/d36</link><pubDate>2025-12-16T08:60:00Z</pubDate></item>
+		<item><title>d37</title><link>https://example.com/d37</link><pubDate>Thu, 31 Dec 2020 23:59:59 +0000</pubDate></item>
+		<item><title>d38</title><link>https://example.com/d38</link><pubDate>1 Jan 2026 00:00:00 GMT</pubDate></item>
+		<item><title>d39</title><link>https://example.com/d39</link><pubDate>Jan 1, 2026</pubDate></item>
+		<item><title>d40</title><link>https://example.com/d40</link><pubDate>2026-01-01T00:00:00+00:00</pubDate></item>
+		<item><title>d41</title><link>https://example.com/d41</link><pubDate>20260101T000000Z</pubDate></item>
+		<item><title>d42</title><link>https://example.com/d42</link><pubDate>2026-01-01T00:00Z</pubDate></item>
+		<item><title>d43</title><link>https://example.com/d43</link><pubDate>2025-12-05T08:30:00 +02:00</pubDate></item>
+		<item><title>d44</title><link>https://example.com/d44</link><pubDate>2025-12-05t08:30:00z</pubDate></item>
+		<item><title>d45</title><link>https://example.com/d45</link><pubDate>2025-12-05T08:30:00-05</pubDate></item>
+		<item><title>d46</title><link>https://example.com/d46</link><pubDate>2025-12-05T08:30:00+0530</pubDate></item>
+		<item><title>d47</title><link>https://example.com/d47</link><pubDate>  2025-12-05T08:30:00Z  </pubDate></item>
+		<item><title>d48</title><link>https://example.com/d48</link><pubDate>2025-12-05T08:30:00Z extra</pubDate></item>
+		<item><title>d49</title><link>https://example.com/d49</link><pubDate>Mon, 01 Dec 2025 10:00:00 +0000 (comment) trailing</pubDate></item>
+		<item><title>d50</title><link>https://example.com/d50</link><pubDate>Sat, 29 Sep 2018 12:00:00 PST</pubDate></item>
+		<item><title>d51</title><link>https://example.com/d51</link><pubDate>Sat, 29 Sep 2018 12:00:00 pst</pubDate></item>
+		<item><title>d52</title><link>https://example.com/d52</link><pubDate>Sat, 29 Sep 2018 12:00:00 Z</pubDate></item>
+		<item><title>d53</title><link>https://example.com/d53</link><pubDate>Sat, 29 Sep 2018 12:00:00 A</pubDate></item>
+		<item><title>d54</title><link>https://example.com/d54</link><pubDate>Sat, 29 Sep 2018 12:00:00 N</pubDate></item>
+		<item><title>d55</title><link>https://example.com/d55</link><pubDate>Sat, 29 Sep 2018 12:00:00 Y</pubDate></item>
+		<item><title>d56</title><link>https://example.com/d56</link><pubDate>Sat, 29 Sep 2018 12:00:00 CET</pubDate></item>
+		<item><title>d57</title><link>https://example.com/d57</link><pubDate>2025-12-05 08:30:00.5</pubDate></item>
+		<item><title>d58</title><link>https://example.com/d58</link><pubDate>20251205</pubDate></item>
+		<item><title>d59</title><link>https://example.com/d59</link><pubDate>2025-12-05T</pubDate></item>
+		<item><title>d60</title><link>https://example.com/d60</link><pubDate>Mon, 32 Dec 2025 10:00:00 +0000</pubDate></item>
+		<item><title>d61</title><link>https://example.com/d61</link><pubDate>Mon, 01 Foo 2025 10:00:00 +0000</pubDate></item>
+		<item><title>d62</title><link>https://example.com/d62</link><pubDate>Mon, 01 Dec 2025 24:00:00 +0000</pubDate></item>
+		<item><title>d63</title><link>https://example.com/d63</link><pubDate>Mon, 01 Dec 2025 10:00:00 +2400</pubDate></item>
+		<item><title>d64</title><link>https://example.com/d64</link><pubDate>Mon, 01 Dec 2025 10:00:00 +00:00</pubDate></item>
+		<item><title>d65</title><link>https://example.com/d65</link><pubDate>Sat, 29 Sep 2018 12:00:00 +05:30</pubDate></item>
+		<item><title>d66</title><link>https://example.com/d66</link><pubDate>Sat, 29 Sep 2018 12:00:00 UT (comment)</pubDate></item>
+		<item><title>d67</title><link>https://example.com/d67</link><pubDate>Sat, 29 Sep 2018 12:00:00 GMT+01:00</pubDate></item>
+		<item><title>d68</title><link>https://example.com/d68</link><pubDate>2018-09-29T12:00:00.5+05:30</pubDate></item>
+		<item><title>d69</title><link>https://example.com/d69</link><pubDate>2018-09-29T12:00:00,5Z</pubDate></item>
+		<item><title>d70</title><link>https://example.com/d70</link><pubDate>Sat, 29 Sep 2018 12:00:00 GMT (UTC)</pubDate></item>
+		<item><title>d71</title><link>https://example.com/d71</link><pubDate>Sat, 29 Sep 2018 12:00:00 EST5EDT</pubDate></item>
+		<item><title>d72</title><link>https://example.com/d72</link><pubDate>Sat, 29 Sep 2018 12:00:00 +05:30 (IST)</pubDate></item>
+		<item><title>d73</title><link>https://example.com/d73</link><pubDate>Mon, 01 Dec 2025 10:00:00 -00:00</pubDate></item>
+		<item><title>d74</title><link>https://example.com/d74</link><pubDate>Mon, 01 Dec 2025 10:00:00 +0000 GMT</pubDate></item>
+		<item><title>d75</title><link>https://example.com/d75</link><pubDate>2025-12-05T08:30:00.999999Z</pubDate></item>
+		<item><title>d76</title><link>https://example.com/d76</link><pubDate>2025-12-05T08:30:00.5Z</pubDate></item>
+		<item><title>d77</title><link>https://example.com/d77</link><pubDate>2025-12-05T08:30:00.499Z</pubDate></item>
+		<item><title>d78</title><link>https://example.com/d78</link><pubDate>2025-12-05T24:00:00Z</pubDate></item>
+		<item><title>d79</title><link>https://example.com/d79</link><pubDate>2025-12-05T23:59:60Z</pubDate></item>
+		<item><title>d80</title><link>https://example.com/d80</link><pubDate>2025-02-29T00:00:00Z</pubDate></item>
+		<item><title>d81</title><link>https://example.com/d81</link><pubDate>2024-02-29T00:00:00Z</pubDate></item>
+		<item><title>d82</title><link>https://example.com/d82</link><pubDate>0000-01-01T00:00:00Z</pubDate></item>
+		<item><title>d83</title><link>https://example.com/d83</link><pubDate>9999-12-31T23:59:59Z</pubDate></item>
+		<item><title>d84</title><link>https://example.com/d84</link><pubDate>1970-01-01T00:00:00Z</pubDate></item>
+		<item><title>d85</title><link>https://example.com/d85</link><pubDate>1969-12-31T23:59:59Z</pubDate></item>
+		<item><title>d86</title><link>https://example.com/d86</link><pubDate>Mon, 01 Dec 2025 10:00:00 +0000.</pubDate></item>
+		<item><title>d87</title><link>https://example.com/d87</link><pubDate>Mon, 01 Dec 2025  10:00:00 +0000</pubDate></item>
+		<item><title>d88</title><link>https://example.com/d88</link><pubDate>Mon,01 Dec 2025 10:00:00 +0000</pubDate></item>
+		<item><title>d89</title><link>https://example.com/d89</link><pubDate>Mon, 01 Dec 2025 10:00:00 +0000 </pubDate></item>
+		<item><title>d90</title><link>https://example.com/d90</link><pubDate>1 Dec 2025 10:00:00 +0000</pubDate></item>
+		<item><title>d91</title><link>https://example.com/d91</link><pubDate>Dec 1 2025 10:00:00 +0000</pubDate></item>
+		<item><title>d92</title><link>https://example.com/d92</link><pubDate>2025/12/01 10:00:00</pubDate></item>
+		<item><title>d93</title><link>https://example.com/d93</link><pubDate>12/01/2025</pubDate></item>
+		<item><title>d94</title><link>https://example.com/d94</link><pubDate>Sat, 29 Sep 2018 12:00:00</pubDate></item>
+		<item><title>d95</title><link>https://example.com/d95</link><pubDate>Sat, 29 Sep 2018 12:00</pubDate></item>
+		<item><title>d96</title><link>https://example.com/d96</link><pubDate>Sat 29 Sep 2018 12:00:00 GMT</pubDate></item>
+</channel></rss>
