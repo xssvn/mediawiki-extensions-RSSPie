@@ -26,6 +26,37 @@ class RSSPieHooksTest extends MediaWikiIntegrationTestCase {
 		);
 	}
 
+	/**
+	 * @dataProvider provideWhitelist
+	 * @covers \RSSPieFeed::checkURLWhitelist
+	 */
+	public function testWhitelist( string $entry, string $url, bool $expected ): void {
+		$this->setService( 'WANObjectCache', new WANObjectCache( [ 'cache' => new HashBagOStuff() ] ) );
+		$this->editPage( 'MediaWiki:Rss_Whitelist', "https://other.example/\n$entry" );
+		$this->assertSame( $expected, RSSPieFeed::checkURLWhitelist( $url ) );
+	}
+
+	public static function provideWhitelist(): array {
+		return [
+			[ 'https://example.com/*', 'https://example.com/feed.xml', true ],
+			[ 'https://example.com/feed', 'https://example.com/feed.xml', true ],
+			[ 'https://example.com/*.xml', 'https://example.com/a/b.xml', true ],
+			[ 'https://example.com', 'https://example.com', true ],
+			[ 'https://example.com', 'https://example.com/feed.xml', true ],
+			[ 'example.com', 'http://example.com/feed.xml', true ],
+			[ 'https://*.example.com/', 'https://news.example.com/feed.xml', true ],
+			[ '*', 'https://anything.example/feed.xml?a=b', true ],
+			[ 'https://example.com/*', 'http://127.0.0.1/?https://example.com/', false ],
+			[ 'https://example.com/*', 'http://example.com/feed.xml', false ],
+			[ 'https://example.com', 'https://example.com.evil.test/', false ],
+			[ 'https://example.com', 'https://example.com@127.0.0.1/', false ],
+			[ 'https://example.com', 'https://example.com:80@127.0.0.1/', false ],
+			[ 'https://*.example.com/', 'https://127.0.0.1/.example.com/', false ],
+			[ 'https://*.example.com/', 'https://127.0.0.1?.example.com/', false ],
+			[ '*', 'file:///etc/passwd', false ],
+		];
+	}
+
 	public function testPlaceholderIsCachedOnlyBriefly(): void {
 		$this->overrideConfigValue( 'RSSPieCacheTime', 3600 );
 		$cache = new WANObjectCache( [ 'cache' => new HashBagOStuff() ] );

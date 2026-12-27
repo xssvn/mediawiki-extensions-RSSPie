@@ -182,8 +182,22 @@ class RSSPieFeed
 		$validUrl = false;
 		foreach ($whitelistEntries as $filter) {
 			if (!empty($filter)) {
-				$filter = str_replace("\*", ".*?", preg_quote($filter, "#"));
-				if (preg_match("#" . $filter . "#is", $url)) {
+				preg_match("#^(https?://)?([^/]*)(.*)$#is", $filter, $parts);
+				[, $scheme, $host, $path] = $parts;
+				$scheme = $scheme ? preg_quote($scheme, "#") : "https?://";
+				// can't let it reach into the path or the credentials now can ya?
+				$host = str_replace(
+					"\*",
+					"[^/?\#@\\\\]*",
+					preg_quote($host, "#"),
+				);
+				$path = str_replace("\*", ".*?", preg_quote($path, "#"));
+				if (
+					preg_match(
+						"#^{$scheme}{$host}(?=[/?\#]|$){$path}#Dis",
+						$url,
+					)
+				) {
 					$validUrl = true;
 					break;
 				}
