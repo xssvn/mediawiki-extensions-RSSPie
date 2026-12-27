@@ -84,6 +84,7 @@ class RSSPieHooks
 		//Never fetch the feed while rendering a page; output a placeholder instead.
 		$rows = RSSPieFeed::getRows($args, false);
 		if ($rows === null) {
+			$parser->getOutput()->updateCacheExpiry(RSSPieFeed::ERROR_CACHE_TIME, "RSSPie");
 			return self::renderPlaceholder(
 				$parser,
 				array_intersect_key($args, $defaultArgs),
